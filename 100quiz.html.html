@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>중학교 사회 9·10·11단원 심화 100제 마스터</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; word-break: keep-all; }
+    .option-btn { transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease; }
+    .option-btn:active { transform: scale(0.985); }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+
+<div id="app" class="w-full max-w-xl mx-auto bg-white min-h-screen shadow-sm flex flex-col relative">
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <button id="homeBtn" onclick="goHome()" class="p-2 -ml-2 rounded-xl text-slate-600 hover:bg-slate-100 active:bg-slate-200 hidden" aria-label="홈으로">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <div>
+        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-tight">사회 9·10·11단원 심화 100제</h1>
+        <p class="text-xs text-slate-500 font-medium">난이도 6·7·8 &amp; 서술형 실전 대비</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="streakBadge" class="hidden items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+        🔥 <span id="streakCount">0</span>연속
+      </span>
+      <button onclick="openWrongModal()" class="relative px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold active:scale-95 transition">
+        오답노트 <span id="wrongBadgeCount" class="ml-0.5 px-1.5 py-0.2 bg-rose-600 text-white rounded-full text-[11px]">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HOME VIEW -->
+  <main id="homeView" class="flex-1 p-4 pb-10 space-y-5">
+    <section class="bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-600 rounded-2xl p-5 text-white shadow-md">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold mb-1.5">중학 사회 2학기 기말·수행 완벽 대비</span>
+          <h2 class="text-xl font-extrabold leading-snug">총 100문제 정복 현황</h2>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-black" id="totalSolvedPercent">0%</div>
+          <div class="text-xs text-blue-100" id="totalSolvedText">0 / 100 완료</div>
+        </div>
+      </div>
+      <div class="w-full bg-white/25 h-2.5 rounded-full mt-3.5 overflow-hidden">
+        <div id="totalProgressBar" class="bg-white h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 mt-4 pt-3.5 border-t border-white/20 text-center text-xs">
+        <div class="bg-white/10 rounded-xl py-2 px-1"><div class="text-blue-100">9단원 (33제)</div><div class="font-bold text-sm mt-0.5" id="u9Stat">0 / 33</div></div>
+        <div class="bg-white/10 rounded-xl py-2 px-1"><div class="text-blue-100">10단원 (34제)</div><div class="font-bold text-sm mt-0.5" id="u10Stat">0 / 34</div></div>
+        <div class="bg-white/10 rounded-xl py-2 px-1"><div class="text-blue-100">11단원 (33제)</div><div class="font-bold text-sm mt-0.5" id="u11Stat">0 / 33</div></div>
+      </div>
+    </section>
+
+    <section class="space-y-2.5">
+      <h3 class="text-sm font-bold text-slate-700 px-1">⚡ 바로 시작하기</h3>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="startQuiz({ unit: 'ALL', filter: 'ALL', title: '전체 100문제 정복' })"
+          class="col-span-2 flex items-center justify-between p-4 rounded-2xl bg-slate-900 text-white shadow-sm active:scale-[0.99] transition text-left">
+          <div>
+            <div class="text-xs text-slate-300 font-semibold">1번부터 100번까지 차근차근</div>
+            <div class="text-base font-extrabold mt-0.5">전체 100문제 연속 풀기</div>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-indigo-500 text-xs font-bold">시작 →</span>
+        </button>
+        <button onclick="startMockExam()" class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 active:scale-[0.98] transition text-left">
+          <div class="text-lg mb-1">⏱️</div>
+          <div class="font-extrabold text-sm">실전 모의고사 20제</div>
+          <div class="text-xs text-emerald-700 mt-0.5">전 범위·난이도 랜덤 출제</div>
+        </button>
+        <button onclick="startWrongNoteQuiz()" class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-950 active:scale-[0.98] transition text-left">
+          <div class="text-lg mb-1">📌</div>
+          <div class="font-extrabold text-sm">오답노트 집중 복습</div>
+          <div class="text-xs text-rose-700 mt-0.5">틀린 문제만 다시 풀기</div>
+        </button>
+      </div>
+    </section>
+
+    <section class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-slate-800">🎯 맞춤형 문제 골라 풀기</h3>
+        <span id="filteredCountPreview" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">100문제 선택됨</span>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-500 mb-1.5">단원 선택</label>
+        <div class="grid grid-cols-4 gap-1.5" id="unitFilterGroup">
+          <button data-val="ALL" onclick="selectFilter('unit','ALL')" class="filter-unit-btn py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">전체</button>
+          <button data-val="9" onclick="selectFilter('unit','9')" class="filter-unit-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">9단원</button>
+          <button data-val="10" onclick="selectFilter('unit','10')" class="filter-unit-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">10단원</button>
+          <button data-val="11" onclick="selectFilter('unit','11')" class="filter-unit-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">11단원</button>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-500 mb-1.5">난이도 및 유형 선택</label>
+        <div class="grid grid-cols-3 gap-1.5" id="typeFilterGroup">
+          <button data-val="ALL" onclick="selectFilter('type','ALL')" class="filter-type-btn py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">전체 유형</button>
+          <button data-val="6" onclick="selectFilter('type','6')" class="filter-type-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">난이도 6</button>
+          <button data-val="7" onclick="selectFilter('type','7')" class="filter-type-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">난이도 7</button>
+          <button data-val="8" onclick="selectFilter('type','8')" class="filter-type-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">난이도 8 🔥</button>
+          <button data-val="ESSAY" onclick="selectFilter('type','ESSAY')" class="filter-type-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">서술형 집중 ✍️</button>
+          <button data-val="OX" onclick="selectFilter('type','OX')" class="filter-type-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">O/X 고난도</button>
+        </div>
+      </div>
+      <button onclick="startCustomFilteredQuiz()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-sm active:scale-[0.99] transition">
+        선택한 조건으로 문제 풀기
+      </button>
+    </section>
+
+    <section class="space-y-2">
+      <div class="flex items-center justify-between px-1">
+        <h3 class="text-sm font-bold text-slate-700">📚 단원별 핵심 출제 범위</h3>
+        <button onclick="resetAllProgress()" class="text-xs text-slate-400 underline hover:text-rose-500">학습 기록 초기화</button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-white"><div class="font-extrabold text-indigo-700">IX. 민주주의와 시민 (1~33번)</div><p class="text-slate-600 mt-1 leading-relaxed">넓은·좁은 의미의 정치, 정치의 역할, 민주적 생활양식, 아테네·근대·현대 민주주의 비교, 이념(존엄성·자유·실질적 평등), 4대 기본 원리, 공론장 활성화</p></div>
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-white"><div class="font-extrabold text-blue-700">X. 정치과정과 시민 참여 (34~67번)</div><p class="text-slate-600 mt-1 leading-relaxed">선거의 기능, 민주 선거 4대 원칙, 선거 과정·유권자·정당(공천·공약), 정치 주체(시민단체 vs 이익 집단), 정치과정 5단계, 지방 자치(의회·단체장), 주민 참여 제도</p></div>
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-white"><div class="font-extrabold text-teal-700">XI. 일상생활과 법 (68~100번)</div><p class="text-slate-600 mt-1 leading-relaxed">도덕과 법의 비교, 법의 목적(정의)과 기능, 공법·사법·사회법(노동법·사회보장법·경제법), 민사·형사 재판, 사법권 독립·공개·증거 재판주의·심급 제도(항소·상고)</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- QUIZ VIEW -->
+  <main id="quizView" class="hidden flex-1 flex flex-col justify-between p-4 pb-24">
+    <div>
+      <div class="mb-4">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-1.5">
+          <span id="quizModeLabel" class="text-indigo-600">전체 100문제 정복</span>
+          <span><strong id="currentIndexLabel" class="text-slate-900">1</strong> / <span id="totalQueueLabel">100</span></span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+          <div id="quizProgressBar" class="bg-indigo-600 h-full rounded-full transition-all duration-200" style="width: 1%"></div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 mb-3">
+        <span id="qNumberBadge" class="px-2.5 py-0.5 rounded-md bg-slate-800 text-white text-xs font-extrabold">#1</span>
+        <span id="qUnitBadge" class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold">9단원</span>
+        <span id="qDiffBadge" class="px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">난이도 6</span>
+        <span id="qTypeBadge" class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">객관식</span>
+        <button id="bookmarkBtn" onclick="toggleCurrentWrongNote()" class="ml-auto px-2.5 py-0.5 rounded-md border text-xs font-bold transition">☆ 오답노트 저장</button>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 mb-4">
+        <p id="questionPrompt" class="text-base sm:text-[17px] font-bold text-slate-900 leading-relaxed whitespace-pre-line"></p>
+        <div id="questionPassage" class="hidden mt-3 p-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 leading-relaxed whitespace-pre-line"></div>
+      </div>
+      <div id="optionsContainer" class="space-y-2.5"></div>
+      <div id="essayContainer" class="hidden space-y-3">
+        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 leading-relaxed">
+          ✍️ <strong>서술형 작성 팁:</strong> 핵심 용어를 포함해 한두 문장으로 또렷하게 적어 보세요. 채점하기를 누르면 <strong>핵심 키워드 포함 여부</strong>와 <strong>모범 답안</strong>을 바로 확인할 수 있습니다.
+        </div>
+        <textarea id="essayInput" rows="4" placeholder="여기에 답안을 작성하세요..." class="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-sm leading-relaxed resize-none"></textarea>
+        <button id="gradeEssayBtn" onclick="gradeEssay()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-sm active:scale-[0.99] transition">서술형 채점 및 모범 답안 확인</button>
+      </div>
+      <div id="feedbackBox" class="hidden mt-5 rounded-2xl border p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div id="feedbackStatus" class="text-base font-extrabold"></div>
+          <span id="conceptTag" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/80 text-slate-700 border border-slate-200"></span>
+        </div>
+        <div id="essayResultDetails" class="hidden space-y-2.5 pt-1">
+          <div><div class="text-xs font-bold text-slate-600 mb-1">🔑 핵심 키워드 자동 분석</div><div id="keywordChips" class="flex flex-wrap gap-1.5"></div></div>
+          <div class="bg-white rounded-xl p-3 border border-slate-200"><div class="text-xs font-extrabold text-indigo-700 mb-1">📘 모범 답안</div><p id="modelAnswerText" class="text-sm text-slate-800 font-medium leading-relaxed"></p></div>
+          <div class="bg-white/80 rounded-xl p-3 border border-slate-200"><div class="text-xs font-bold text-slate-600 mb-1">📋 채점 기준</div><p id="rubricText" class="text-xs text-slate-600 leading-relaxed"></p></div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button onclick="markEssaySelf(true)" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold active:scale-95 transition">✅ 맞혔어요 (완료 처리)</button>
+            <button onclick="markEssaySelf(false)" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold active:scale-95 transition">📌 부족해요 (오답노트)</button>
+          </div>
+        </div>
+        <div class="pt-1 border-t border-black/5">
+          <div class="text-xs font-bold text-slate-600 mb-1">💡 핵심 해설</div>
+          <p id="explanationText" class="text-sm text-slate-800 leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+    <div class="fixed bottom-0 left-0 right-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200">
+      <div class="max-w-xl mx-auto px-4 py-3 flex items-center gap-2.5">
+        <button id="prevBtn" onclick="prevQuestion()" class="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm active:bg-slate-100 disabled:opacity-40">← 이전</button>
+        <button onclick="openQuestionJumpModal()" class="px-3.5 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs active:bg-slate-200">번호 이동</button>
+        <button id="nextBtn" onclick="nextQuestion()" class="flex-1 py-3 rounded-xl bg-slate-900 text-white font-extrabold text-sm active:scale-[0.99] transition">다음 문제 →</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- RESULT VIEW -->
+  <main id="resultView" class="hidden flex-1 p-5 flex flex-col justify-center space-y-5">
+    <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-3xl p-6 text-center shadow-lg">
+      <div class="text-4xl mb-2">🏆</div>
+      <h2 class="text-xl font-extrabold" id="resultTitle">학습 세션을 완료했습니다!</h2>
+      <p class="text-xs text-slate-300 mt-1">수고하셨습니다. 결과를 확인해 보세요.</p>
+      <div class="my-6 py-4 rounded-2xl bg-white/10">
+        <div class="text-xs text-indigo-200 font-semibold">이번 세션 정답률</div>
+        <div class="text-4xl font-black mt-1" id="resultScoreText">0 / 0</div>
+        <div class="text-sm font-bold text-emerald-300 mt-1" id="resultPercentText">0%</div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 text-left text-xs">
+        <div class="bg-white/10 rounded-xl p-3"><div class="text-slate-300">누적 해결 문제</div><div class="text-base font-extrabold mt-0.5" id="resultTotalSolved">0 / 100</div></div>
+        <div class="bg-white/10 rounded-xl p-3"><div class="text-slate-300">현재 오답노트</div><div class="text-base font-extrabold text-rose-300 mt-0.5" id="resultWrongCount">0문제</div></div>
+      </div>
+    </div>
+    <div class="space-y-2.5">
+      <button onclick="startWrongNoteQuiz()" class="w-full py-3.5 rounded-xl bg-rose-600 text-white font-extrabold text-sm shadow-sm">📌 오답노트 문제 바로 복습하기</button>
+      <button onclick="goHome()" class="w-full py-3.5 rounded-xl bg-slate-100 text-slate-800 font-extrabold text-sm">홈 화면으로 돌아가기</button>
+    </div>
+  </main>
+
+  <!-- JUMP MODAL -->
+  <div id="jumpModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl p-5 max-h-[80vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 class="font-extrabold text-base">문제 번호 빠른 이동</h3>
+        <button onclick="closeQuestionJumpModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">✕</button>
+      </div>
+      <div id="jumpGrid" class="grid grid-cols-5 sm:grid-cols-6 gap-2 overflow-y-auto py-4"></div>
+    </div>
+  </div>
+
+  <!-- WRONG MODAL -->
+  <div id="wrongModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl p-5 max-h-[82vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div>
+          <h3 class="font-extrabold text-base text-rose-700">📌 나만의 오답노트</h3>
+          <p class="text-xs text-slate-500">틀렸거나 직접 저장한 심화 문제 목록입니다.</p>
+        </div>
+        <button onclick="closeWrongModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">✕</button>
+      </div>
+      <div id="wrongListContainer" class="flex-1 overflow-y-auto py-3 space-y-2"></div>
+      <div class="pt-3 border-t border-slate-200 flex gap-2">
+        <button onclick="closeWrongModal(); startWrongNoteQuiz();" class="flex-1 py-3 rounded-xl bg-rose-600 text-white font-extrabold text-sm">오답노트 전체 다시 풀기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow-lg"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
