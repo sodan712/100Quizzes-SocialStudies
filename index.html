@@ -1,698 +1,851 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>중학교 사회 9·10·11단원 심화 100제</title>
-<style>
-  :root {
-    --bg: #f4f6fb;
-    --card: #ffffff;
-    --primary: #2563eb;
-    --primary-dark: #1d4ed8;
-    --primary-light: #eff6ff;
-    --text: #111827;
-    --muted: #6b7280;
-    --border: #e5e7eb;
-    --success: #16a34a;
-    --success-bg: #f0fdf4;
-    --danger: #dc2626;
-    --danger-bg: #fef2f2;
-    --warning: #d97706;
-    --warning-bg: #fffbeb;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-    padding-bottom: 40px;
-  }
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: rgba(255,255,255,0.95);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 16px;
-  }
-  .header-top {
-    max-width: 680px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-  .title { font-size: 16px; font-weight: 800; color: var(--text); }
-  .stats-pill {
-    font-size: 12px;
-    font-weight: 700;
-    background: var(--primary-light);
-    color: var(--primary);
-    padding: 4px 10px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .container {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 14px 14px 24px;
-  }
-  .controls {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 12px;
-    margin-bottom: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-  }
-  .row-scroll {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-  }
-  .row-scroll::-webkit-scrollbar { display: none; }
-  .chip {
-    border: 1px solid var(--border);
-    background: #fff;
-    color: #374151;
-    padding: 7px 12px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.15s;
-  }
-  .chip.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  .action-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .mode-btn {
-    border: none;
-    background: #111827;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 8px 12px;
-    border-radius: 10px;
-    cursor: pointer;
-  }
-  .mode-btn.secondary {
-    background: #f3f4f6;
-    color: #374151;
-  }
-  .progress-wrap {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 10px 14px;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .progress-bar {
-    flex: 1;
-    height: 8px;
-    background: #e5e7eb;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: var(--primary);
-    width: 0%;
-    transition: width 0.25s ease;
-  }
-  .progress-text { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
-
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 18px 16px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-  }
-  .meta {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 10px;
-  }
-  .badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 6px;
-  }
-  .b-unit { background: #eef2ff; color: #4338ca; }
-  .b-diff { background: #fef3c7; color: #b45309; }
-  .b-type { background: #f3f4f6; color: #4b5563; }
-  .q-num { font-size: 13px; font-weight: 800; color: var(--primary); margin-right: 4px; }
-  .q-text {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 14px;
-    word-break: keep-all;
-  }
-  .options {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-  .opt-btn {
-    width: 100%;
-    text-align: left;
-    background: #f9fafb;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 13px 14px;
-    font-size: 14.5px;
-    font-weight: 500;
-    color: var(--text);
-    cursor: pointer;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    transition: all 0.15s;
-    word-break: keep-all;
-  }
-  .opt-btn:active { transform: scale(0.99); }
-  .opt-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 24px;
-    height: 24px;
-    border-radius: 999px;
-    background: #fff;
-    border: 1px solid #d1d5db;
-    font-size: 12px;
-    font-weight: 700;
-    color: #374151;
-    margin-top: 1px;
-  }
-  .opt-btn.correct {
-    background: var(--success-bg);
-    border-color: var(--success);
-    color: #14532d;
-    font-weight: 700;
-  }
-  .opt-btn.correct .opt-num {
-    background: var(--success);
-    border-color: var(--success);
-    color: #fff;
-  }
-  .opt-btn.wrong {
-    background: var(--danger-bg);
-    border-color: var(--danger);
-    color: #7f1d1d;
-  }
-  .opt-btn.wrong .opt-num {
-    background: var(--danger);
-    border-color: var(--danger);
-    color: #fff;
-  }
-  .ox-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .ox-btn {
-    padding: 20px 10px;
-    border-radius: 14px;
-    border: 2px solid var(--border);
-    background: #f9fafb;
-    font-size: 26px;
-    font-weight: 900;
-    cursor: pointer;
-    text-align: center;
-  }
-  .ox-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
-  .ox-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
-
-  .essay-box {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  textarea {
-    width: 100%;
-    min-height: 96px;
-    border: 1.5px solid #d1d5db;
-    border-radius: 12px;
-    padding: 12px;
-    font-size: 15px;
-    font-family: inherit;
-    resize: vertical;
-  }
-  textarea:focus { outline: none; border-color: var(--primary); }
-  .submit-essay {
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    border-radius: 12px;
-    padding: 12px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .kw-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 6px;
-  }
-  .kw-tag {
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: #e5e7eb;
-    color: #374151;
-  }
-  .kw-tag.hit { background: #dcfce7; color: #166534; }
-
-  .feedback {
-    margin-top: 14px;
-    padding: 13px 14px;
-    border-radius: 12px;
-    font-size: 14px;
-    display: none;
-    word-break: keep-all;
-  }
-  .feedback.show { display: block; }
-  .feedback.ok { background: var(--success-bg); border: 1px solid #bbf7d0; color: #14532d; }
-  .feedback.no { background: var(--danger-bg); border: 1px solid #fecaca; color: #7f1d1d; }
-  .feedback.info { background: var(--warning-bg); border: 1px solid #fde68a; color: #78350f; }
-  .fb-title { font-weight: 800; margin-bottom: 4px; font-size: 14.5px; }
-
-  .nav-btns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 16px;
-  }
-  .nav-btn {
-    padding: 13px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: #fff;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text);
-    cursor: pointer;
-  }
-  .nav-btn.primary {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .empty-state {
-    text-align: center;
-    padding: 36px 16px;
-    color: var(--muted);
-    font-size: 14px;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>중학교 사회 9·10·11단원 심화 100제 마스터</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      word-break: keep-all;
+    }
+    .option-btn {
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .option-btn:active { transform: scale(0.985); }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
 </head>
-<body>
-<header>
-  <div class="header-top">
-    <div class="title">사회 9·10·11단원 심화 100제</div>
-    <div class="stats-pill" id="scorePill">풀이 0/100 · 정답 0</div>
-  </div>
-</header>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
 
-<div class="container">
-  <div class="controls">
-    <div class="row-scroll" id="unitFilters">
-      <button class="chip active" data-unit="ALL">전체 (100)</button>
-      <button class="chip" data-unit="9">9단원 민주주의 (33)</button>
-      <button class="chip" data-unit="10">10단원 정치과정·지방자치 (34)</button>
-      <button class="chip" data-unit="11">11단원 일상생활과 법 (33)</button>
-      <button class="chip" data-unit="WRONG">오답노트</button>
-    </div>
-    <div class="row-scroll" id="diffFilters">
-      <button class="chip active" data-diff="ALL">전체 난이도</button>
-      <button class="chip" data-diff="6">난이도 6</button>
-      <button class="chip" data-diff="7">난이도 7</button>
-      <button class="chip" data-diff="8">난이도 8</button>
-      <button class="chip" data-diff="ESSAY">서술형만</button>
-    </div>
-    <div class="action-bar">
-      <button class="mode-btn" id="mockBtn">랜덤 20제 실전 모의고사</button>
-      <button class="mode-btn secondary" id="resetBtn">기록 초기화</button>
-    </div>
-  </div>
+  <div id="app" class="w-full max-w-xl mx-auto bg-white min-h-screen shadow-sm flex flex-col relative">
 
-  <div class="progress-wrap">
-    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="progress-text" id="progressText">1 / 100</div>
-  </div>
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <button id="homeBtn" onclick="goHome()" class="p-2 -ml-2 rounded-xl text-slate-600 hover:bg-slate-100 active:bg-slate-200 hidden" aria-label="홈으로">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-tight">사회 9·10·11단원 심화 100제</h1>
+          <p id="headerSubtitle" class="text-xs text-slate-500 font-medium">난이도 6·7·8 &amp; 서술형 실전 대비</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="streakBadge" class="hidden items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+          🔥 <span id="streakCount">0</span>연속
+        </span>
+        <button onclick="openWrongModal()" class="relative px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold active:scale-95 transition">
+          오답노트 <span id="wrongBadgeCount" class="ml-0.5 px-1.5 py-0.2 bg-rose-600 text-white rounded-full text-[11px]">0</span>
+        </button>
+      </div>
+    </header>
 
-  <div id="quizArea"></div>
-</div>
+    <main id="homeView" class="flex-1 p-4 pb-10 space-y-5">
+      <section class="bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-600 rounded-2xl p-5 text-white shadow-md">
+        <div class="flex items-start justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold mb-1.5">중학 사회 2학기 기말·수행 완벽 대비</span>
+            <h2 class="text-xl font-extrabold leading-snug">총 100문제 정복 현황</h2>
+          </div>
+          <div class="text-right">
+            <div class="text-2xl font-black" id="totalSolvedPercent">0%</div>
+            <div class="text-xs text-blue-100" id="totalSolvedText">0 / 100 완료</div>
+          </div>
+        </div>
+        <div class="w-full bg-white/25 h-2.5 rounded-full mt-3.5 overflow-hidden">
+          <div id="totalProgressBar" class="bg-white h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mt-4 pt-3.5 border-t border-white/20 text-center text-xs">
+          <div class="bg-white/10 rounded-xl py-2 px-1">
+            <div class="text-blue-100">9단원 (33제)</div>
+            <div class="font-bold text-sm mt-0.5" id="u9Stat">0 / 33</div>
+          </div>
+          <div class="bg-white/10 rounded-xl py-2 px-1">
+            <div class="text-blue-100">10단원 (34제)</div>
+            <div class="font-bold text-sm mt-0.5" id="u10Stat">0 / 34</div>
+          </div>
+          <div class="bg-white/10 rounded-xl py-2 px-1">
+            <div class="text-blue-100">11단원 (33제)</div>
+            <div class="font-bold text-sm mt-0.5" id="u11Stat">0 / 33</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-2.5">
+        <h3 class="text-sm font-bold text-slate-700 px-1">⚡ 바로 시작하기</h3>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="startQuiz({ unit: 'ALL', filter: 'ALL', title: '전체 100문제 정복' })"
+            class="col-span-2 flex items-center justify-between p-4 rounded-2xl bg-slate-900 text-white shadow-sm active:scale-[0.99] transition text-left">
+            <div>
+              <div class="text-xs text-slate-300 font-semibold">1번부터 100번까지 차근차근</div>
+              <div class="text-base font-extrabold mt-0.5">전체 100문제 연속 풀기</div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-indigo-500 text-xs font-bold">시작 →</span>
+          </button>
+          <button onclick="startMockExam()"
+            class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 active:scale-[0.98] transition text-left">
+            <div class="text-lg mb-1">⏱️</div>
+            <div class="font-extrabold text-sm">실전 모의고사 20제</div>
+            <div class="text-xs text-emerald-700 mt-0.5">전 범위·난이도 랜덤 출제</div>
+          </button>
+          <button onclick="startWrongNoteQuiz()"
+            class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-950 active:scale-[0.98] transition text-left">
+            <div class="text-lg mb-1">📌</div>
+            <div class="font-extrabold text-sm">오답노트 집중 복습</div>
+            <div class="text-xs text-rose-700 mt-0.5">틀린 문제만 다시 풀기</div>
+          </button>
+        </div>
+      </section>
+
+      <section class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-slate-800">🎯 맞춤형 문제 골라 풀기</h3>
+          <span id="filteredCountPreview" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">100문제 선택됨</span>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1.5">단원 선택</label>
+          <div class="grid grid-cols-4 gap-1.5" id="unitFilterGroup">
+            <button data-val="ALL" onclick="selectFilter('unit', 'ALL')" class="filter-unit-btn py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">전체</button>
+            <button data-val="9" onclick="selectFilter('unit', '9')" class="filter-unit-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">9단원</button>
+            <button data-val="10" onclick="selectFilter('unit', '10')" class="filter-unit-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">10단원</button>
+            <button data-val="11" onclick="selectFilter('unit', '11')" class="filter-unit-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">11단원</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1.5">난이도 및 유형 선택</label>
+          <div class="grid grid-cols-3 gap-1.5" id="typeFilterGroup">
+            <button data-val="ALL" onclick="selectFilter('type', 'ALL')" class="filter-type-btn py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">전체 유형</button>
+            <button data-val="6" onclick="selectFilter('type', '6')" class="filter-type-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">난이도 6</button>
+            <button data-val="7" onclick="selectFilter('type', '7')" class="filter-type-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">난이도 7</button>
+            <button data-val="8" onclick="selectFilter('type', '8')" class="filter-type-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">난이도 8 🔥</button>
+            <button data-val="ESSAY" onclick="selectFilter('type', 'ESSAY')" class="filter-type-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">서술형 집중 ✍️</button>
+            <button data-val="OX" onclick="selectFilter('type', 'OX')" class="filter-type-btn py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">O/X 고난도</button>
+          </div>
+        </div>
+        <button onclick="startCustomFilteredQuiz()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-sm active:scale-[0.99] transition">
+          선택한 조건으로 문제 풀기
+        </button>
+      </section>
+
+      <section class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-sm font-bold text-slate-700">📚 단원별 핵심 출제 범위</h3>
+          <button onclick="resetAllProgress()" class="text-xs text-slate-400 underline hover:text-rose-500">학습 기록 초기화</button>
+        </div>
+        <div class="space-y-2 text-xs">
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+            <div class="font-extrabold text-indigo-700">IX. 민주주의와 시민 (1~33번)</div>
+            <p class="text-slate-600 mt-1 leading-relaxed">넓은·좁은 의미의 정치, 정치의 역할, 민주적 생활양식, 아테네·근대·현대 민주주의 비교, 이념(존엄성·자유·실질적 평등), 4대 기본 원리, 공론장 활성화</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+            <div class="font-extrabold text-blue-700">X. 정치과정과 시민 참여 (34~67번)</div>
+            <p class="text-slate-600 mt-1 leading-relaxed">선거의 기능, 민주 선거 4대 원칙, 선거 과정·유권자·정당(공천·공약), 정치 주체(시민단체 vs 이익 집단), 정치과정 5단계, 지방 자치(의회·단체장), 주민 참여 제도</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+            <div class="font-extrabold text-teal-700">XI. 일상생활과 법 (68~100번)</div>
+            <p class="text-slate-600 mt-1 leading-relaxed">도덕과 법의 비교, 법의 목적(정의)과 기능, 공법·사법·사회법(노동법·사회보장법·경제법), 민사·형사 재판, 사법권 독립·공개·증거 재판주의·심급 제도(항소·상고)</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <main id="quizView" class="hidden flex-1 flex flex-col justify-between p-4 pb-24">
+      <div>
+        <div class="mb-4">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-1.5">
+            <span id="quizModeLabel" class="text-indigo-600">전체 100문제 정복</span>
+            <span><strong id="currentIndexLabel" class="text-slate-900">1</strong> / <span id="totalQueueLabel">100</span></span>
+          </div>
+          <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+            <div id="quizProgressBar" class="bg-indigo-600 h-full rounded-full transition-all duration-200" style="width: 1%"></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 mb-3">
+          <span id="qNumberBadge" class="px-2.5 py-0.5 rounded-md bg-slate-800 text-white text-xs font-extrabold">#1</span>
+          <span id="qUnitBadge" class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold">9단원</span>
+          <span id="qDiffBadge" class="px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">난이도 6</span>
+          <span id="qTypeBadge" class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">객관식</span>
+          <button id="bookmarkBtn" onclick="toggleCurrentWrongNote()" class="ml-auto px-2.5 py-0.5 rounded-md border text-xs font-bold transition">☆ 오답노트 저장</button>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 mb-4">
+          <p id="questionPrompt" class="text-base sm:text-[17px] font-bold text-slate-900 leading-relaxed whitespace-pre-line"></p>
+          <div id="questionPassage" class="hidden mt-3 p-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 leading-relaxed whitespace-pre-line"></div>
+        </div>
+        <div id="optionsContainer" class="space-y-2.5"></div>
+        <div id="essayContainer" class="hidden space-y-3">
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 leading-relaxed">
+            ✍️ <strong>서술형 작성 팁:</strong> 핵심 용어를 포함해 한두 문장으로 또렷하게 적어 보세요. 채점하기를 누르면 <strong>핵심 키워드 포함 여부</strong>와 <strong>모범 답안</strong>을 바로 확인할 수 있습니다.
+          </div>
+          <textarea id="essayInput" rows="4" placeholder="여기에 답안을 작성하세요..."
+            class="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-sm leading-relaxed resize-none"></textarea>
+          <button id="gradeEssayBtn" onclick="gradeEssay()"
+            class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-sm active:scale-[0.99] transition">
+            서술형 채점 및 모범 답안 확인
+          </button>
+        </div>
+        <div id="feedbackBox" class="hidden mt-5 rounded-2xl border p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div id="feedbackStatus" class="text-base font-extrabold"></div>
+            <span id="conceptTag" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/80 text-slate-700 border border-slate-200"></span>
+          </div>
+          <div id="essayResultDetails" class="hidden space-y-2.5 pt-1">
+            <div>
+              <div class="text-xs font-bold text-slate-600 mb-1">🔑 핵심 키워드 자동 분석</div>
+              <div id="keywordChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-slate-200">
+              <div class="text-xs font-extrabold text-indigo-700 mb-1">📘 모범 답안</div>
+              <p id="modelAnswerText" class="text-sm text-slate-800 font-medium leading-relaxed"></p>
+            </div>
+            <div class="bg-white/80 rounded-xl p-3 border border-slate-200">
+              <div class="text-xs font-bold text-slate-600 mb-1">📋 채점 기준</div>
+              <p id="rubricText" class="text-xs text-slate-600 leading-relaxed"></p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="markEssaySelf(true)" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold active:scale-95 transition">✅ 맞혔어요 (완료 처리)</button>
+              <button onclick="markEssaySelf(false)" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold active:scale-95 transition">📌 부족해요 (오답노트)</button>
+            </div>
+          </div>
+          <div class="pt-1 border-t border-black/5">
+            <div class="text-xs font-bold text-slate-600 mb-1">💡 핵심 해설</div>
+            <p id="explanationText" class="text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+      <div class="fixed bottom-0 left-0 right-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200">
+        <div class="max-w-xl mx-auto px-4 py-3 flex items-center gap-2.5">
+          <button id="prevBtn" onclick="prevQuestion()" class="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm active:bg-slate-100 disabled:opacity-40">← 이전</button>
+          <button onclick="openQuestionJumpModal()" class="px-3.5 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs active:bg-slate-200">번호 이동</button>
+          <button id="nextBtn" onclick="nextQuestion()" class="flex-1 py-3 rounded-xl bg-slate-900 text-white font-extrabold text-sm active:scale-[0.99] transition">다음 문제 →</button>
+        </div>
+      </div>
+    </main>
+
+    <main id="resultView" class="hidden flex-1 p-5 flex flex-col justify-center space-y-5">
+      <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-3xl p-6 text-center shadow-lg">
+        <div class="text-4xl mb-2">🏆</div>
+        <h2 class="text-xl font-extrabold" id="resultTitle">학습 세션을 완료했습니다!</h2>
+        <p class="text-xs text-slate-300 mt-1" id="resultSubtitle">수고하셨습니다. 결과를 확인해 보세요.</p>
+        <div class="my-6 py-4 rounded-2xl bg-white/10">
+          <div class="text-xs text-indigo-200 font-semibold">이번 세션 정답률</div>
+          <div class="text-4xl font-black mt-1" id="resultScoreText">0 / 0</div>
+          <div class="text-sm font-bold text-emerald-300 mt-1" id="resultPercentText">0%</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-left text-xs">
+          <div class="bg-white/10 rounded-xl p-3">
+            <div class="text-slate-300">누적 해결 문제</div>
+            <div class="text-base font-extrabold mt-0.5" id="resultTotalSolved">0 / 100</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3">
+            <div class="text-slate-300">현재 오답노트</div>
+            <div class="text-base font-extrabold text-rose-300 mt-0.5" id="resultWrongCount">0문제</div>
+          </div>
+        </div>
+      </div>
+      <div class="space-y-2.5">
+        <button onclick="startWrongNoteQuiz()" class="w-full py-3.5 rounded-xl bg-rose-600 text-white font-extrabold text-sm shadow-sm">📌 오답노트 문제 바로 복습하기</button>
+        <button onclick="goHome()" class="w-full py-3.5 rounded-xl bg-slate-100 text-slate-800 font-extrabold text-sm">홈 화면으로 돌아가기</button>
+      </div>
+    </main>
+
+    <div id="jumpModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl p-5 max-h-[80vh] flex flex-col">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+          <h3 class="font-extrabold text-base">문제 번호 빠른 이동</h3>
+          <button onclick="closeQuestionJumpModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">✕</button>
+        </div>
+        <div id="jumpGrid" class="grid grid-cols-5 sm:grid-cols-6 gap-2 overflow-y-auto py-4"></div>
+      </div>
+    </div>
+
+    <div id="wrongModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl p-5 max-h-[82vh] flex flex-col">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+          <div>
+            <h3 class="font-extrabold text-base text-rose-700">📌 나만의 오답노트</h3>
+            <p class="text-xs text-slate-500">틀렸거나 직접 저장한 심화 문제 목록입니다.</p>
+          </div>
+          <button onclick="closeWrongModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">✕</button>
+        </div>
+        <div id="wrongListContainer" class="flex-1 overflow-y-auto py-3 space-y-2"></div>
+        <div class="pt-3 border-t border-slate-200 flex gap-2">
+          <button onclick="closeWrongModal(); startWrongNoteQuiz();" class="flex-1 py-3 rounded-xl bg-rose-600 text-white font-extrabold text-sm">오답노트 전체 다시 풀기</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow-lg"></div>
+  </div>
 
 <script>
 const QUESTIONS = [
-  // ================= 9단원 (1~33) =================
-  {id:1, unit:"9", diff:6, type:"MC", q:"정치를 '넓은 의미'로 볼 때와 '좁은 의미'로 볼 때 모두 정치에 해당하는 사례는?", opts:["학급 회의를 통해 청소 당번 규칙을 정한다.","아파트 주민 투표로 주차장 증설을 결정한다.","국회가 국민의 요구를 반영해 법률을 제정한다.","가족 회의를 열어 주말 여행지를 정한다."], ans:2, exp:"국회의 입법 활동은 국가 권력 행사와 관련된 좁은 의미의 정치이자 갈등 조정·해결인 넓은 의미의 정치 모두에 해당합니다."},
-  {id:2, unit:"9", diff:6, type:"OX", q:"공동체의 문제 해결 과정에서 다수결의 원칙을 적용할 때에는 효율성을 위해 소수의 의견을 배제하고 다수의 의견만 존중해야 한다.", ans:1, exp:"민주적 의사 결정에서는 다수결을 따르더라도 소수의 의견을 존중해야 합니다."},
-  {id:3, unit:"9", diff:7, type:"MC", q:"고대 아테네 민주주의에 대한 설명으로 옳지 않은 것은?", opts:["시민이 직접 참여하는 민회에서 주요 정책을 결정하였다.","추첨이나 윤번제를 통해 시민에게 행정·사법 참여 기회를 주었다.","다스리는 자와 다스림을 받는 자가 일치하는 직접 민주주의였다.","성인 남녀와 외국인 거주자 모두에게 시민 자격을 부여하였다."], ans:3, exp:"고대 아테네 민주주의에서는 노예, 여성, 외국인에게 시민 자격이 주어지지 않았습니다."},
-  {id:4, unit:"9", diff:7, type:"MC", q:"근대 시민 혁명 이후 등장한 민주주의의 특징과 한계를 바르게 짝지은 것은?", opts:["직접 민주주의 시행 — 영토가 넓어 비효율적","대의제 도입 — 재산이 있는 성인 남성에게만 참정권 부여","보통 선거 확립 — 귀족 계급의 정치 참여 금지","신분제 강화 — 왕권신수설의 확립"], ans:1, exp:"근대 시민 혁명 이후 대의제와 자유·평등 이념이 확립되었으나 재산이 있는 성인 남성 중심으로 참정권이 제한되었습니다."},
-  {id:5, unit:"9", diff:6, type:"OX", q:"영국의 차티스트 운동과 여성 참정권 운동은 근대 민주주의의 제한된 선거권을 확대하여 현대의 보통 선거 제도를 확립하는 데 기여하였다.", ans:0, exp:"노동자, 여성, 흑인 등의 참정권 확대 운동을 거쳐 20세기 중반 보통 선거 제도가 확립되었습니다."},
-  {id:6, unit:"9", diff:7, type:"MC", q:"현대 민주주의에서 강조되는 '실질적 평등'의 사례로 가장 적절한 것은?", opts:["성별이나 재산에 관계없이 모든 성인에게 1인 1표를 부여한다.","시험 응시 자격을 모든 지원자에게 동일하게 개방한다.","경제적 형편이 어려운 학생에게 장학금을 우선 지원한다.","모든 국민에게 동일한 액수의 세금을 일괄 부과한다."], ans:2, exp:"실질적 평등은 선천적·후천적 차이를 고려해 사회적 약자를 적극적으로 배려하는 평등입니다."},
-  {id:7, unit:"9", diff:7, type:"MC", q:"다음 설명에 해당하는 민주주의의 기본 원리는?\n「국가의 최고 권력인 주권이 국민에게 있으므로, 모든 국가 권력의 행사는 국민의 동의와 지지를 바탕으로 해야 한다.」", opts:["국민 주권의 원리","입헌주의의 원리","권력 분립의 원리","지방 자치의 원리"], ans:0, exp:"국가 의사를 결정하는 최고 권력이 국민에게 있다는 원리는 국민 주권의 원리입니다."},
-  {id:8, unit:"9", diff:7, type:"MC", q:"입헌주의의 원리와 권력 분립의 원리가 공통으로 추구하는 궁극적 목적은?", opts:["행정부의 신속한 정책 집행","국가 권력의 집중과 남용 방지 및 국민의 기본권 보장","직접 민주주의의 전면 시행","정당의 정권 획득 보장"], ans:1, exp:"입헌주의(헌법에 따른 통치)와 권력 분립(기관 간 견제와 균형)은 모두 권력 남용을 막아 국민의 자유와 권리를 지키기 위한 원리입니다."},
-  {id:9, unit:"9", diff:6, type:"OX", q:"현대 민주 국가에서 대의제를 채택하는 주된 이유는 영토가 넓고 인구가 많아 직접 민주주의를 시행하기 어렵기 때문이다.", ans:0, exp:"현대 국가는 규모가 크고 사회가 복잡해 국민이 선출한 대표가 정치를 담당하는 대의제를 채택하고 있습니다."},
-  {id:10, unit:"9", diff:7, type:"MC", q:"대의제의 한계점으로 옳은 것을 <보기>에서 모두 고른 것은?\nㄱ. 국민의 뜻이 대표자를 통해 간접 전달되어 왜곡될 수 있다.\nㄴ. 선거 외에 일상적 참여 수단이 제한되어 정치적 무관심이 커질 수 있다.\nㄷ. 시민이 모든 정책을 직접 투표하므로 시간과 비용이 과다하게 든다.", opts:["ㄱ, ㄴ","ㄱ, ㄷ","ㄴ, ㄷ","ㄱ, ㄴ, ㄷ"], ans:0, exp:"ㄷ은 직접 민주주의의 한계점입니다. 대의제는 민의 왜곡 가능성과 정치적 무관심 심화가 한계입니다."},
-  {id:11, unit:"9", diff:8, type:"MC", q:"다음 중 '공론장'에 대한 설명으로 옳지 않은 것은?", opts:["시민들이 합리적 토론을 통해 공공 문제의 사회적 합의를 만들어 가는 자리이다.","국가기관은 공론장을 제도적으로 활성화할 필요가 있다.","시민은 공론장에서 사익만을 끝까지 관철하여 자신의 이익을 극대화해야 한다.","공론장을 통해 시민의 뜻이 정책 결정 과정에 더 잘 전달될 수 있다."], ans:2, exp:"공론장에서는 서로 존중하면서 사익과 공익을 조화시키려고 노력해야 합니다."},
-  {id:12, unit:"9", diff:6, type:"MC", q:"민주적 생활양식 중 '관용'의 의미로 가장 적절한 것은?", opts:["다수의 의견이 옳다고 보고 무조건 따르는 태도","나와 다른 생각이나 생활 방식을 가진 상대를 인정하고 포용하는 태도","갈등을 피하기 위해 공적인 문제에 전혀 관여하지 않는 태도","토론 없이 투표만으로 모든 결정을 내리는 방식"], ans:1, exp:"관용은 상대방이 나와 다를 수 있음을 인정하는 민주적 태도입니다."},
-  {id:13, unit:"9", diff:7, type:"OX", q:"국민 자치의 원리는 오직 고대 아테네와 같은 직접 민주주의를 통해서만 실현될 수 있으며, 대의제에서는 실현될 수 없다.", ans:1, exp:"국민 자치의 원리는 직접 민주주의뿐만 아니라 대표를 뽑아 다스리게 하는 간접 민주주의(대의제)를 통해서도 실현됩니다."},
-  {id:14, unit:"9", diff:8, type:"MC", q:"스위스의 일부 주에서 열리는 주민 총회나 우리나라의 국민 투표 제도가 현대 민주주의에서 갖는 의의는?", opts:["대의제의 한계를 보완하여 직접 민주주의적 요소를 실현한다.","국회의 입법권을 완전히 폐지한다.","정당 제도의 필요성을 없앤다.","사법부의 독립을 강화한다."], ans:0, exp:"국민 투표·주민 총회 등은 대의제의 한계를 보완하는 직접 민주주의적 요소입니다."},
-  {id:15, unit:"9", diff:7, type:"MC", q:"국립공원 내 사찰 관람료 갈등 사례에서 정부가 국가유산 유지 관리비를 재정으로 지원하고 사찰은 관람료를 폐지하기로 합의했다. 이를 통해 알 수 있는 정치의 역할은?", opts:["사회 구성원 간 이해관계 대립을 조정하여 갈등을 해결한다.","특정 집단의 이익만을 일방적으로 강제한다.","법원의 판결을 통해 범죄자를 처벌한다.","국가의 최고 권력이 소수 엘리트에게 있음을 보여준다."], ans:0, exp:"서로 다른 이해관계를 타협·조정하여 공동체의 문제를 해결하는 정치의 핵심 역할을 보여줍니다."},
-  {id:16, unit:"9", diff:8, type:"MC", q:"○○시는 공청회 없이 반려동물 화장장 부지를 일방 결정해 큰 반발을 샀고, □□군은 주민과 수차례 토론해 안전 설비와 운영 기한을 합의했다. 두 사례의 결정적 차이는?", opts:["민주적 의사 결정 과정을 거쳤는지의 여부","지방 자치 단체의 재정 규모 차이","중앙 정부의 직접 개입 여부","다수결 투표의 실시 횟수 차이"], ans:0, exp:"구성원의 의견을 수렴하고 대화와 타협이라는 민주적 절차를 거쳤는지 여부가 핵심 차이입니다."},
-  {id:17, unit:"9", diff:6, type:"OX", q:"인간의 존엄성은 모든 사람이 인간으로서 그 자체로 존중받을 가치가 있다는 이념으로, 자유와 평등이 보장될 때 실현될 수 있다.", ans:0, exp:"인간의 존엄성은 민주주의의 최고 이념이며 자유와 평등을 통해 실현됩니다."},
-  {id:18, unit:"9", diff:7, type:"MC", q:"자유의 의미가 시대 흐름에 따라 확장된 내용으로 옳지 않은 것은?", opts:["국가의 부당한 간섭을 받지 않을 자유","국가의 정책 결정 과정에 참여할 수 있는 자유","국가에 인간다운 삶을 요구할 수 있는 자유","타인의 권리를 침해하면서까지 무제한으로 행동할 자유"], ans:3, exp:"자유는 타인의 권리와 사회 질서를 침해하지 않는 범위 내에서 보장됩니다."},
-  {id:19, unit:"9", diff:8, type:"MC", q:"고대 로마에서 공동체 문제에 관심이 없는 사람을 뜻하던 말에서 유래한 영어 단어 'idiot'의 일화가 주는 시사점은?", opts:["정치적 무관심이 심화되면 국민 자치의 원리가 훼손될 수 있다.","전문가에게 모든 정치를 맡기는 것이 가장 이상적이다.","시민은 투표권만 행사하고 일상 정치에는 무관심해야 한다.","공동체 문제보다 개인의 사적 이익만 추구해야 한다."], ans:0, exp:"주권자인 시민의 정치적 무관심이 커지면 국민 자치가 훼손되고 소수에게 지배당할 위험이 커집니다."},
-  {id:20, unit:"9", diff:7, type:"MC", q:"다음 중 우리나라에서 시민 참여를 제도적으로 보장하기 위한 장치로 옳지 않은 것은?", opts:["언론·출판의 자유 보장","집회·결사의 자유 보장","공청회 및 국민 투표 제도 운영","선출직 공직자에 대한 비판 금지법 제정"], ans:3, exp:"비판 금지는 표현의 자유와 시민 참여를 억압하는 반민주적 조치입니다."},
-  {id:21, unit:"9", diff:8, type:"MC", q:"다음 중 '국민소환제'에 대한 설명으로 가장 적절한 것은?", opts:["선출된 공직자가 임기 중 주민·국민의 뜻에 반하는 정치를 할 때 투표로 해임하는 제도","헌법 개정안을 최종 확정하기 위해 실시하는 국민 투표","국회가 대통령의 법률안 거부권을 무력화하는 절차","법관이 양심에 따라 독립적으로 재판하도록 보장하는 제도"], ans:0, exp:"국민소환제는 선출된 공직자를 임기 만료 전에 투표로 해임할 수 있게 하는 직접 민주제적 보완 수단입니다."},
-  {id:22, unit:"9", diff:6, type:"OX", q:"좁은 의미의 정치는 일상생활에서 발생하는 모든 갈등 조정 활동을 포함하며, 넓은 의미의 정치는 국가 권력의 획득·유지·행사만을 의미한다.", ans:1, exp:"넓은 의미와 좁은 의미의 설명이 서로 반대로 바뀌었습니다."},
-  {id:23, unit:"9", diff:7, type:"MC", q:"다음 중 민주주의 발전 과정을 시대순으로 바르게 나열한 것은?", opts:["고대 아테네 직접 민주주의 → 근대 시민 혁명과 대의제 → 현대 보통 선거 확립","근대 시민 혁명 → 고대 아테네 직접 민주주의 → 현대 제한 선거 확립","현대 보통 선거 확립 → 근대 시민 혁명 → 고대 아테네 대의제","고대 아테네 보통 선거 → 근대 직접 민주주의 → 현대 대의제"], ans:0, exp:"고대 아테네(직접·제한) → 근대 시민 혁명(대의제·제한) → 현대(보통 선거 확립) 순서입니다."},
-  {id:24, unit:"9", diff:8, type:"MC", q:"마틴 루서 킹 목사의 1963년 연설('나에게는 꿈이 있습니다')과 가장 깊은 관련이 있는 민주주의 이념은?", opts:["인종 차별 철폐를 통한 평등과 인간의 존엄성 실현","권력 분립을 통한 행정부 권한 강화","직접 민주주의 폐지와 군주제 부활","재산에 따른 차등 선거권 부여"], ans:0, exp:"흑인 인권 운동은 모든 사람이 차별받지 않고 동등하게 대우받는 평등과 인간의 존엄성을 추구했습니다."},
-  {id:25, unit:"9", diff:7, type:"OX", q:"4·19 혁명, 5·18 민주화 운동, 6월 민주항쟁은 우리나라 시민들이 부당한 권력에 맞서 싸우며 민주주의와 민주 시민 의식을 성장시킨 대표적 사례이다.", ans:0, exp:"우리나라 현대사에서 시민들의 저항과 참여로 민주주의를 발전시킨 대표적 사건들입니다."},
-  {id:26, unit:"9", diff:8, type:"MC", q:"○○시 교육청이 학생·학부모·교사·시민 229명으로 공론화 추진단을 구성해 '편안한 교복 개선 권고안'을 마련한 사례의 의의로 적절하지 않은 것은?", opts:["이해 당사자들이 서로의 입장을 이해하고 공감대를 형성할 수 있었다.","일방적 행정 지시보다 정책 수용성이 높아진다.","갈등이 있는 공공 문제에 대해 합리적 토론으로 사회적 합의를 도출했다.","다수결 투표를 생략했으므로 비민주적인 결정 방식이다."], ans:3, exp:"공론장을 통한 숙의와 합의 도출은 대의제를 보완하는 매우 민주적인 의사 결정 방식입니다."},
-  {id:27, unit:"9", diff:7, type:"MC", q:"다음 중 사회 계약설의 관점에서 근대 시민 계급이 혁명을 일으킨 논리로 가장 적절한 것은?", opts:["왕의 권력은 신이 부여한 것이므로 절대 복종해야 한다.","인간은 자유롭고 평등하게 태어났으며 국가는 개인들의 계약으로 만들어졌다.","노예 제도를 유지해야 시민들이 정치에 참여할 수 있다.","모든 생산 수단을 국가가 독점해야 평등이 실현된다."], ans:1, exp:"근대 시민 계급은 천부인권과 사회 계약설을 바탕으로 왕과 귀족의 지배에 맞서 시민 혁명을 일으켰습니다."},
-  {id:28, unit:"9", diff:8, type:"ESSAY", q:"[서술형] '넓은 의미의 정치'와 '좁은 의미의 정치'가 각각 무엇인지 구분하여 서술하시오.", keywords:["갈등","조정","해결","국가","권력"], model:"넓은 의미의 정치는 일상생활에서 발생하는 구성원 간 대립과 갈등을 조정하여 해결해 나가는 모든 활동을 말하며, 좁은 의미의 정치는 정치권력의 획득·유지·행사 등 국가와 관련된 활동만을 의미한다.", exp:"핵심 키워드: '일상생활·대립과 갈등 조정·해결(넓은 의미)' vs '국가·정치권력 획득·유지·행사(좁은 의미)'"},
-  {id:29, unit:"9", diff:8, type:"ESSAY", q:"[서술형] 현대 민주 국가에서 직접 민주주의 대신 '대의제'를 채택하는 이유와 대의제의 한계점 두 가지를 서술하시오.", keywords:["영토","인구","뜻","반영","무관심"], model:"영토가 넓고 인구가 많아 직접 민주주의를 시행하기 어렵기 때문에 대의제를 채택한다. 그러나 국민의 뜻이 대표자를 통해 간접 전달되어 정치에 정확히 반영되지 못할 수 있고, 선거 외 참여 수단이 제한되어 시민의 정치적 무관심이 커질 수 있다는 한계가 있다.", exp:"핵심 키워드: 넓은 영토·많은 인구(채택 이유) / 민의 왜곡(정확히 반영 안 됨)·정치적 무관심(한계점)"},
-  {id:30, unit:"9", diff:8, type:"ESSAY", q:"[서술형] 민주주의의 기본 원리 중 '입헌주의의 원리'와 '권력 분립의 원리'의 의미를 각각 서술하시오.", keywords:["헌법","권력","나누","견제","균형"], model:"입헌주의의 원리는 헌법에 따라 국가기관을 구성하고 권력을 행사하여 국가 권력의 남용을 막는 원리이며, 권력 분립의 원리는 국가 권력을 서로 독립된 기관이 나누어 맡도록 하여 견제와 균형을 이루도록 하는 원리이다.", exp:"핵심 키워드: 헌법에 따른 구성·권력 행사(입헌주의) / 독립 기관에 권력 분배·견제와 균형(권력 분립)"},
-  {id:31, unit:"9", diff:8, type:"ESSAY", q:"[서술형] '공론장'의 의미와 우리나라 민주주의 발전을 위해 공론장이 필요한 이유를 서술하시오.", keywords:["토론","사회적 합의","정책","시민"], model:"공론장은 시민이 합리적 토론을 통해 공공의 문제에 관한 사회적 합의를 만들어 가는 자리이다. 공론장을 통해 시민의 뜻이 정책 결정 과정에 더 잘 전달되고 사익과 공익을 조화시킬 수 있기 때문에 필요하다.", exp:"핵심 키워드: 합리적 토론·사회적 합의·시민의 뜻 전달(정책 반영)"},
-  {id:32, unit:"9", diff:7, type:"MC", q:"다음 중 정치의 기능으로 보기 어려운 것은?", opts:["사회 질서 유지 및 안정 도모","공동체의 발전 방향과 목표 제시","구성원 간 대립과 갈등의 조정","개인의 사적인 양심과 도덕적 내면 통제"], ans:3, exp:"개인의 내면과 양심은 도덕의 영역이며, 정치는 공동체의 갈등 조정, 질서 유지, 발전 방향 제시 역할을 합니다."},
-  {id:33, unit:"9", diff:7, type:"OX", q:"근대 민주주의에서는 자유와 평등의 이념이 확립되었으나, 여성과 노동자, 농민 등에게는 참정권이 제한되는 한계가 있었다.", ans:0, exp:"근대 시민 혁명 직후에는 주로 재산이 있는 성인 남성에게만 선거권이 주어졌습니다."},
+  // ==================== UNIT 9 ====================
+  { id: 1, unit: 9, diff: 6, type: 'MC', concept: '넓은 의미와 좁은 의미의 정치',
+    prompt: "다음 중 정치를 '좁은 의미'로 바라볼 때에만 정치에 해당하는 사례로 가장 적절한 것은?",
+    options: ["학교 급식 소위원회에서 '채식하는 날' 운영 여부를 두고 토론하여 합의한다.","아파트 입주민 회의에서 전기 자동차 충전기 추가 설치 문제를 조율한다.","국회가 새로운 법률안을 심의·의결하고 정부가 이를 집행한다.","학급 회의를 통해 청소 구역 분담과 지각 벌칙 규정을 정한다."],
+    answer: 2, explanation: "좁은 의미의 정치는 정치권력의 획득·유지·행사 등 국가와 관련된 활동만을 뜻합니다. ①②④는 모두 일상생활 속 대립과 갈등을 조정하는 '넓은 의미의 정치'에 해당합니다." },
+  { id: 2, unit: 9, diff: 6, type: 'MC', concept: '정치의 역할',
+    prompt: "다음 사례를 통해 알 수 있는 정치의 역할로 가장 적절한 것은?",
+    passage: "국립공원 내 사찰의 문화재 관람료 징수를 둘러싸고 등산객과 사찰 측의 갈등이 지속되자, 정부는 국가유산 유지 관리비를 재정으로 지원하는 대신 관람료를 폐지하도록 중재하였다.",
+    options: ["구성원 간의 대립과 갈등을 조정하여 공동체의 문제를 해결한다.","소수 권력자의 이익을 보호하기 위해 시민의 자유를 제한한다.","국가의 모든 재산을 사유화하여 개인의 경제적 자유를 극대화한다.","갈등이 발생할 때마다 다수결 투표만으로 강제 집행한다."],
+    answer: 0, explanation: "정치는 집단 의사 결정과 조정을 통해 공동체의 문제를 해결하고 대립과 갈등을 완화하여 사회 질서를 유지하는 역할을 합니다." },
+  { id: 3, unit: 9, diff: 7, type: 'MC', concept: '정치의 두 가지 역할',
+    prompt: "정치의 역할에 대한 설명으로 옳지 않은 것은?",
+    options: ["사회에서 발생하는 이해관계의 대립과 갈등을 조정하여 사회를 안정시킨다.","공동체가 지향해야 할 가치와 목표를 제시하여 발전 방향을 이끈다.","구성원들의 생각과 의지를 모아 공동의 노력과 합의를 이끌어 낸다.","일상생활에서 발생하는 갈등은 개인의 문제이므로 정치의 역할과 무관하다."],
+    answer: 3, explanation: "정치는 공동체의 문제 해결 및 질서 유지뿐만 아니라 공동체의 발전 방향을 제시하는 역할도 수행하며, 일상생활의 갈등 조정 역시 정치에 포함됩니다." },
+  { id: 4, unit: 9, diff: 6, type: 'OX', concept: '민주주의의 의미 확대',
+    prompt: "오늘날의 민주주의는 단순히 국가를 다스리는 정치 형태를 넘어, 일상생활에서 발생하는 여러 문제를 대화와 타협으로 해결하는 생활양식까지 의미한다.",
+    options: ["O", "X"], answer: 0, explanation: "O입니다. 현대 민주주의는 '국민이 나라의 주인인 정치 형태'라는 의미를 넘어 일상 속 갈등을 민주적으로 해결하는 '생활양식'으로 의미가 확대되었습니다." },
+  { id: 5, unit: 9, diff: 7, type: 'MC', concept: '민주적 의사 결정 원리',
+    prompt: "다음 두 사례에서 결정적인 차이를 만든 핵심 요소로 가장 적절한 것은?",
+    passage: "(가) ○○시는 공청회 등 주민 의견 수렴 절차 없이 일방적으로 반려동물 화장장 부지를 발표하여 주민들의 거센 반발을 샀다.\n(나) □□군은 쓰레기 소각장 건설을 두고 주민들과 여러 차례 토론한 끝에 안전 설비 확충 및 운영 기간 제한에 합의했다.",
+    options: ["행정 기관의 일방적 결단력 발휘 여부","구성원의 의견을 존중하는 민주적 의사 결정 과정을 거쳤는지 여부","소수 의견을 배제하고 다수결 투표만 신속히 진행했는지 여부","중앙 정부가 지방 자치 단체의 권한을 대신 행사했는지 여부"],
+    answer: 1, explanation: "구성원들의 의견을 존중하지 않고 일방적으로 결정하면 구성원들이 동의하고 따르기 어렵습니다. 대화와 타협 등 민주적 절차가 갈등 해결의 핵심입니다." },
+  { id: 6, unit: 9, diff: 7, type: 'MC', concept: '민주적 생활양식',
+    prompt: "민주적 의사 결정 원리에 대한 설명으로 옳지 않은 것은?",
+    options: ["관용은 나와 다른 생각이나 입장을 가진 상대방을 인정하고 포용하는 태도이다.","대화와 타협을 통해 서로 맞서는 입장을 조율하여 합의점을 찾을 수 있다.","대화와 타협으로 합의되지 않을 때는 최후의 수단으로 다수결을 활용할 수 있다.","다수결로 결정이 내려진 이후에는 소수 의견을 더 이상 고려할 필요가 없다."],
+    answer: 3, explanation: "다수결은 효율적인 결정 수단이지만 다수의 횡포를 막기 위해 다수결을 따를 때에도 반드시 소수의 의견을 존중해야 합니다." },
+  { id: 7, unit: 9, diff: 8, type: 'MC', concept: '고대 아테네 민주주의',
+    prompt: "고대 그리스 아테네 민주주의에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "<보기>\nㄱ. 시민들이 최고 의결 기관인 민회에 직접 참여하여 정책을 결정하였다.\nㄴ. 추첨이나 윤번제를 통해 시민 누구나 행정 업무와 재판을 맡을 기회를 얻었다.\nㄷ. 노예가 생산 활동을 담당했기 때문에 자유민인 시민이 정치에 참여할 여유가 있었다.\nㄹ. 여성과 외국인에게도 시민권을 부여하여 완전한 보통 선거를 실현하였다.",
+    options: ["ㄱ, ㄴ","ㄱ, ㄷ, ㄹ","ㄱ, ㄴ, ㄷ","ㄴ, ㄷ, ㄹ"],
+    answer: 2, explanation: "고대 아테네는 직접 민주주의(민회, 추첨제)를 시행했으나, 여성·노예·외국인에게는 시민 자격을 주지 않았다는 명확한 한계가 있었습니다(ㄹ 오답)." },
+  { id: 8, unit: 9, diff: 7, type: 'MC', concept: '근대 시민 혁명과 민주주의',
+    prompt: "근대 시민 혁명(미국 독립 혁명, 프랑스 혁명) 이후 등장한 근대 민주주의의 특징과 한계를 바르게 짝지은 것은?",
+    options: ["특징: 직접 민주주의 전면 실시 / 한계: 귀족 계급의 정치 참여 배제","특징: 자유·평등 이념과 대의제 확립 / 한계: 재산 있는 성인 남성에게만 참정권 부여","특징: 보통 선거 제도 확립 / 한계: 사회 계약설의 부정","특징: 추첨을 통한 공직자 선출 / 한계: 영토 확장으로 인한 민회 마비"],
+    answer: 1, explanation: "근대 시민 혁명은 사회 계약설과 천부 인권 사상을 바탕으로 자유·평등과 대의제를 확립했으나, 여성·노동자·농민을 배제하고 재산 있는 성인 남성에게만 참정권을 주었습니다." },
+  { id: 9, unit: 9, diff: 8, type: 'MC', concept: '현대 민주주의의 확립 과정',
+    prompt: "근대 민주주의의 한계를 극복하고 현대 민주주의로 발전하는 과정에 대한 설명으로 옳지 않은 것은?",
+    options: ["영국 노동자들은 참정권 확대를 요구하며 차티스트 운동을 전개하였다.","여성 참정권 운동과 흑인 민권 운동은 시민의 동등한 권리 획득에 기여하였다.","그 결과 20세기 중반 이후 일정 나이 이상 모든 구성원에게 선거권을 주는 보통 선거가 확립되었다.","근대 시민 혁명 직후부터 모든 성인 남녀에게 제한 없는 보통 선거권이 보장되었다."],
+    answer: 3, explanation: "근대 시민 혁명 직후에는 재산에 따른 제한 선거가 실시되었으며, 노동자·여성·흑인의 오랜 참정권 투쟁 끝에 20세기에 들어 보통 선거 제도가 확립되었습니다." },
+  { id: 10, unit: 9, diff: 6, type: 'OX', concept: '사회 계약설',
+    prompt: "근대 시민 계급은 인간이 자유롭고 평등하게 태어났으며, 국가는 신이 만든 것이 아니라 자유로운 개인들 간의 계약을 통해 만들어졌다고 보았다.",
+    options: ["O", "X"], answer: 0, explanation: "O입니다. 사회 계약설은 왕권신수설을 부정하고 국민 주권과 시민 혁명의 사상적 토대가 되었습니다." },
+  { id: 11, unit: 9, diff: 7, type: 'MC', concept: '민주주의의 이념: 인간의 존엄성',
+    prompt: "민주주의가 추구하는 근본 이념에 대한 설명으로 가장 적절한 것은?",
+    options: ["인간의 존엄성은 국가의 이익을 위해서라면 언제든 제한될 수 있는 부차적 가치이다.","인간의 존엄성을 실현하기 위해서는 자유와 평등의 이념이 조화롭게 보장되어야 한다.","자유는 타인의 권리를 침해하더라도 개인이 원하는 모든 행동을 할 수 있는 권리이다.","현대 민주 국가는 모든 사람을 무조건 똑같이 대우하는 형식적 평등만을 추구한다."],
+    answer: 1, explanation: "민주주의의 최고 이념은 '인간의 존엄성'이며, 이를 실현하기 위해 '자유'와 '평등'(형식적 평등 + 실질적 평등)이 조화를 이루어야 합니다." },
+  { id: 12, unit: 9, diff: 8, type: 'MC', concept: '형식적 평등과 실질적 평등',
+    prompt: "다음 중 '실질적 평등'을 실현하기 위한 제도로 가장 적절한 것은?",
+    options: ["성별이나 재산에 관계없이 만 18세 이상 모든 국민에게 1표씩 선거권을 부여한다.","장애인 의무 고용 제도를 시행하여 취업 기회의 불리함을 보완한다.","교통 신호를 위반한 모든 운전자에게 동일한 기준의 범칙금을 부과한다.","모든 국민에게 동일한 법적 절차에 따라 재판받을 권리를 보장한다."],
+    answer: 1, explanation: "실질적 평등은 선천적·후천적 차이를 고려하여 사회적 약자를 적극적으로 배려하는 평등입니다. 장애인 의무 고용 제도, 저소득층 장학금 등이 대표적입니다." },
+  { id: 13, unit: 9, diff: 7, type: 'MC', concept: '자유의 의미 확장',
+    prompt: "현대 민주주의에서 강조되는 '자유'의 내용으로 옳지 않은 것은?",
+    options: ["국가의 부당한 간섭을 받지 않고 스스로 판단하여 행동할 자유","국가의 정책 결정 과정에 주권자로서 참여할 수 있는 자유","국가에 인간다운 삶을 보장해 달라고 요구할 수 있는 자유","타인의 자유와 기본권을 침해하면서까지 무제한으로 누리는 자유"],
+    answer: 3, explanation: "자유에는 소극적 자유(간섭받지 않을 자유)뿐 아니라 적극적 자유(참정권, 인간다운 삶 요구 등)가 포함되지만, 타인의 권리나 공공복리를 해칠 수는 없습니다." },
+  { id: 14, unit: 9, diff: 7, type: 'MC', concept: '민주주의의 기본 원리: 국민 주권과 국민 자치',
+    prompt: "다음 헌법 조항과 가장 직접적으로 연결되는 민주주의의 기본 원리는?",
+    passage: "대한민국 헌법 제1조 ② 대한민국의 주권은 국민에게 있고, 모든 권력은 국민으로부터 나온다.",
+    options: ["국민 주권의 원리","권력 분립의 원리","입헌주의의 원리","지방 자치의 원리"],
+    answer: 0, explanation: "국가의 의사를 결정하는 최고 권력인 '주권'이 국민에게 있다는 원리가 바로 국민 주권의 원리입니다." },
+  { id: 15, unit: 9, diff: 8, type: 'MC', concept: '입헌주의와 권력 분립 비교',
+    prompt: "민주주의의 기본 원리 (가), (나)에 대한 설명으로 옳은 것은?",
+    passage: "(가) 국가의 최고법인 헌법에 따라 국가기관을 구성하고 권력을 행사하여야 한다는 원리이다.\n(나) 국가 권력을 입법부·행정부·사법부 등 독립된 기관이 나누어 맡아 견제와 균형을 이루도록 하는 원리이다.",
+    options: ["(가)는 통치자의 자의적 지배를 정당화하는 원리이다.","(나)는 국가 권력을 한 기관에 집중시켜 행정 효율성을 극대화하려는 원리이다.","(가)와 (나) 모두 국가 권력의 남용을 막고 국민의 자유와 권리를 보장하기 위한 원리이다.","(가)는 국민 자치의 원리, (나)는 국민 주권의 원리에 해당한다."],
+    answer: 2, explanation: "(가)는 입헌주의 원리, (나)는 권력 분립 원리로, 두 원리 모두 국가 권력의 독점과 남용을 방지해 인간의 존엄성과 기본권을 지키기 위한 장치입니다." },
+  { id: 16, unit: 9, diff: 6, type: 'OX', concept: '국민 자치의 실현 방법',
+    prompt: "주권을 가진 국민이 스스로 나라를 다스린다는 '국민 자치의 원리'는 고대 아테네 같은 직접 민주주의뿐만 아니라 대표자를 뽑아 다스리게 하는 대의제를 통해서도 실현된다.",
+    options: ["O", "X"], answer: 0, explanation: "O입니다. 국민 자치의 원리는 직접 민주주의와 간접 민주주의(대의제) 두 가지 방식을 통해 실현될 수 있습니다." },
+  { id: 17, unit: 9, diff: 7, type: 'MC', concept: '현대 민주주의의 특징과 과제',
+    prompt: "현대 국가가 대의제를 채택하게 된 배경과 그로 인해 나타나는 한계점을 바르게 설명한 것은?",
+    options: ["영토가 좁고 인구가 적어 직접 민주주의가 불가능하므로 대의제를 채택했다.","대의제를 시행하면 시민의 뜻이 언제나 100% 정확하게 정책에 반영된다.","선거 외의 참여 수단이 제한되어 시민들의 정치적 무관심이 커질 수 있다는 한계가 있다.","정치적 무관심이 심해질수록 국민 자치의 원리가 더욱 공고해진다."],
+    answer: 2, explanation: "영토가 넓고 인구가 많은 현대 국가는 시간·비용 문제로 대의제를 채택하지만, 민의 왜곡 가능성과 선거 외 참여 수단 부족으로 인한 '정치적 무관심'이라는 과제를 안고 있습니다." },
+  { id: 18, unit: 9, diff: 7, type: 'MC', concept: '정치적 무관심과 고대 어원',
+    prompt: "고대 로마에서 유래한 영어 단어 'idiot'의 원래 의미와 관련하여 현대 민주주의에 주는 시사점으로 가장 적절한 것은?",
+    options: ["공동체의 문제에 관심을 두지 않는 시민이 늘어나면 민주주의가 위기에 처할 수 있다.","정치적 의사 결정은 오직 소수의 엘리트에게만 맡겨야 효율적이다.","시민은 투표권만 행사하고 일상적인 정치 현안에는 무관심해야 한다.","대의제 아래에서는 시민의 정치적 무관심이 사회 안정에 도움이 된다."],
+    answer: 0, explanation: "공동체 문제에 무관심한 사람을 뜻했던 'idiot'의 유래처럼, 주권자가 정치에 무관심하면 권력 감시가 약화되어 국민 자치가 훼손됩니다." },
+  { id: 19, unit: 9, diff: 8, type: 'MC', concept: '스위스의 직접 민주주의 요소',
+    prompt: "다음 자료를 통해 알 수 있는 스위스 민주주의의 특징으로 가장 적절한 것은?",
+    passage: "스위스 글라루스주는 매년 주민 총회를 열어 지역 현안을 직접 토론하고 결정하며, 연방 정부 차원에서도 매년 여러 차례 국민 투표를 실시하여 주요 정책을 결정한다.",
+    options: ["대의제를 완전히 폐지하고 모든 국가 업무를 추첨제로 운영한다.","직접 민주주의 요소를 적극 활용하여 대의제의 한계를 보완하고 있다.","국민 투표 제도는 헌법 개정 시에만 예외적으로 허용하고 있다.","정치적 무관심을 유도하여 정부의 일방적 정책 집행을 돕고 있다."],
+    answer: 1, explanation: "스위스는 주민 총회와 빈번한 국민 투표 등 직접 민주주의적 요소를 결합하여 시민의 의사를 정책에 직접 반영하고 있습니다." },
+  { id: 20, unit: 9, diff: 7, type: 'MC', concept: '공론장의 의의',
+    prompt: "다음 사례에 나타난 '공론장'의 순기능으로 가장 적절한 것은?",
+    passage: "○○시 교육청은 '편안한 교복' 도입을 위해 학생·학부모·교사·시민 229명으로 구성된 공론화 추진단을 운영하여 숙의 토론을 거쳐 개선 권고안을 도출하였다.",
+    options: ["각 집단의 사익만을 관철하여 사회적 갈등을 증폭시킨다.","시민들이 합리적 토론을 통해 서로의 입장을 이해하고 사회적 합의를 만들어 낸다.","다수결 투표를 생략하고 교육감이 독단적으로 정책을 결정할 수 있게 한다.","특정 이해관계자만 참여시켜 비공개로 정책을 확정한다."],
+    answer: 1, explanation: "공론장은 시민이 합리적 토론을 통해 공공의 문제에 관한 사회적 합의를 만들어 가는 자리로, 사익과 공익의 조화 및 민의 전달에 기여합니다." },
+  { id: 21, unit: 9, diff: 7, type: 'MC', concept: '국민소환제와 국민투표제',
+    prompt: "선출된 공직자가 임기 중에 국민의 의사에 반하는 정치를 하거나 직무를 소홀히 할 때, 국민이 투표를 통해 임기 만료 전에 해임할 수 있는 제도는?",
+    options: ["국민 투표제","국민 소환제","주민 참여 예산제","공청회 제도"],
+    answer: 1, explanation: "선출된 공직자를 임기 끝나기 전에 국민 투표로 파면·해임할 수 있도록 하는 제도는 '국민소환제'(지방 수준에서는 주민소환제)입니다." },
+  { id: 22, unit: 9, diff: 6, type: 'OX', concept: '우리나라의 직접 민주주의적 제도',
+    prompt: "우리나라는 대의제를 기본으로 하면서도 헌법 개정 등 국가의 중요 정책 결정 시 국민의 뜻을 직접 묻는 국민 투표 제도를 두고 있다.",
+    options: ["O", "X"], answer: 0, explanation: "O입니다. 우리나라는 대의제의 한계를 보완하기 위해 국민 투표 제도, 언론·집회·결사의 자유 보장, 공청회 등을 운영하고 있습니다." },
+  { id: 23, unit: 9, diff: 8, type: 'MC', concept: '9단원 종합 응용',
+    prompt: "다음 설명 중 옳지 않은 것을 모두 고르면?",
+    passage: "㉠ 좁은 의미의 정치에는 학급 회의나 아파트 주민 회의도 포함된다.\n㉡ 고대 아테네의 민회는 시민들의 자유로운 토론 후 다수결로 의사를 결정했다.\n㉢ 국민 주권의 원리가 실현되려면 모든 국가 권력의 행사가 국민의 동의와 지지를 바탕으로 해야 한다.\n㉣ 실질적 평등은 모든 사람에게 예외 없이 동일한 기준을 적용하는 것을 뜻한다.",
+    options: ["㉠, ㉡","㉠, ㉣","㉡, ㉢","㉢, ㉣"],
+    answer: 1, explanation: "㉠ 학급·주민 회의는 '넓은 의미의 정치'입니다. ㉣ 모든 사람에게 동일 기준을 적용하는 것은 '형식적 평등'이며, 차이를 고려해 약자를 배려하는 것이 '실질적 평등'입니다." },
+  { id: 24, unit: 9, diff: 8, type: 'MC', concept: '9단원 사례 분석',
+    prompt: "교사가 제시한 질문에 대한 학생의 답변으로 가장 적절한 것은?",
+    passage: "교사: 현대 민주주의에서 '정치적 무관심'이 확산되면 어떤 문제가 발생할까요?",
+    options: ["갑: 대표자들이 국민의 눈치를 보지 않아 국민 자치의 원리가 훼손됩니다.","을: 직접 민주주의가 자동으로 정착되어 모든 정책이 신속히 결정됩니다.","병: 정치권력에 대한 감시가 강화되어 부정부패가 사라집니다.","정: 소수 의견이 과도하게 반영되어 다수결의 원칙이 무력화됩니다."],
+    answer: 0, explanation: "시민의 정치적 무관심이 심화되면 선출된 대표자에 대한 감시와 통제가 약해져 국민이 스스로 나라를 다스린다는 국민 자치의 원리가 훼손됩니다." },
+  { id: 25, unit: 9, diff: 7, type: 'OX', concept: '마틴 루서 킹과 민주주의 이념',
+    prompt: "마틴 루서 킹 목사가 흑인 차별 철폐와 인격적 대우를 호소한 연설은 민주주의 이념 중 '인간의 존엄성과 평등'의 실현과 깊이 관련되어 있다.",
+    options: ["O", "X"], answer: 0, explanation: "O입니다. 피부색에 의한 차별 철폐와 인격 존중은 인간의 존엄성과 평등 이념을 상징합니다." },
+  { id: 26, unit: 9, diff: 8, type: 'MC', concept: '영국 선거권 확대 과정',
+    prompt: "다음 표를 통해 추론할 수 있는 민주주의의 발전 방향으로 가장 적절한 것은?",
+    passage: "[영국의 선거권 확대]\n• 1832년: 산업 자본가\n• 1867년: 도시 소농민, 노동자\n• 1884년: 농촌·광산 노동자\n• 1918년: 21세 이상 남성, 30세 이상 여성\n• 1928년: 21세 이상 모든 성인",
+    options: ["재산과 성별에 따른 참정권 제한이 점차 폐지되어 보통 선거가 확립되었다.","시간이 흐를수록 직접 민주주의에서 군주제로 정치 형태가 회귀하였다.","여성의 선거권이 남성보다 먼저 보장된 이후 노동자에게 확대되었다.","산업 혁명 직후부터 모든 성인에게 동등한 선거권이 주어졌다."],
+    answer: 0, explanation: "자본가 → 남성 노동자 → 여성 순으로 점진적인 투쟁을 거쳐 재산·성별 제한이 사라지고 보통 선거가 확립되었음을 보여 줍니다." },
+  { id: 27, unit: 9, diff: 7, type: 'MC', concept: '정치의 두 의미 구분',
+    prompt: "다음 대화에서 밑줄 친 부분에 들어갈 내용으로 가장 적절한 것은?",
+    passage: "학생 A: 회사 내 노사 임금 협상이나 아파트 층간 소음 규칙 제정도 정치라고 볼 수 있을까?\n학생 B: 응, 정치를 (          ) 의미로 이해하면 모두 정치에 해당해.",
+    options: ["국가 권력의 획득과 유지에 한정하는 좁은","일상생활의 대립과 갈등을 조정·해결하는 넓은","사법부의 재판 절차만을 가리키는 법적","외국과의 외교 활동만을 뜻하는 국제적"],
+    answer: 1, explanation: "일상생활 속 구성원 간 대립과 갈등을 조정하여 해결해 나가는 모든 활동을 포함하는 것이 '넓은 의미의 정치'입니다." },
+  { id: 28, unit: 9, diff: 7, type: 'ESSAY', concept: '넓은 의미와 좁은 의미의 정치 비교',
+    prompt: "[서술형 1] '넓은 의미의 정치'와 '좁은 의미의 정치'가 각각 무엇을 의미하는지 차이점이 드러나도록 서술하시오.",
+    keywords: ["일상생활","갈등","조정","국가","정치권력"],
+    modelAnswer: "넓은 의미의 정치는 일상생활에서 발생하는 구성원 간의 대립과 갈등을 조정하여 해결해 나가는 모든 활동을 의미하며, 좁은 의미의 정치는 정치권력의 획득·유지·행사 등 국가와 관련된 활동만을 의미한다.",
+    rubric: "① 넓은 의미의 정치(일상생활 속 대립·갈등 조정 및 해결)와 ② 좁은 의미의 정치(정치권력·국가 관련 활동)를 모두 정확히 서술하면 정답입니다.",
+    explanation: "학교·지역 사회의 갈등 해결은 넓은 의미의 정치에, 국회·정부의 국가 권력 활동은 좁은 의미의 정치에 해당합니다." },
+  { id: 29, unit: 9, diff: 7, type: 'ESSAY', concept: '고대 아테네와 근대 민주주의의 공통 한계',
+    prompt: "[서술형 2] 고대 아테네 민주주의와 근대 시민 혁명 직후의 민주주의가 공통적으로 지녔던 한계점을 참정권(시민 자격) 측면에서 서술하시오.",
+    keywords: ["여성","노예","노동자","제한","참정권"],
+    modelAnswer: "두 시기의 민주주의 모두 사회 구성원 전체에게 평등한 참정권을 부여하지 못했다는 한계가 있다. 고대 아테네에서는 노예·여성·외국인이 배제되었고, 근대 민주주의에서는 재산이 있는 성인 남성에게만 참정권이 주어져 여성과 노동자 등은 정치에 참여할 수 없었다.",
+    rubric: "모든 사회 구성원에게 참정권이 주어지지 않고 일부 계층(여성·노예·노동자 등)이 배제된 제한적 민주주의였음을 서술하면 정답입니다.",
+    explanation: "보통 선거가 확립된 현대 민주주의와 달리 고대와 근대 민주주의는 참여 자격이 엄격히 제한되었습니다." },
+  { id: 30, unit: 9, diff: 8, type: 'ESSAY', concept: '형식적 평등과 실질적 평등의 차이',
+    prompt: "[서술형 3] 민주주의의 이념 중 '형식적 평등'과 '실질적 평등'의 차이를 설명하고, 실질적 평등의 사례를 한 가지 쓰시오.",
+    keywords: ["동등","차이","약자","배려","장애인"],
+    modelAnswer: "형식적 평등은 모든 사람을 차별 없이 똑같이 대우하는 것이고, 실질적 평등은 개인의 선천적·후천적 차이를 고려하여 사회적 약자를 적극적으로 배려하는 것이다. 사례로는 장애인 의무 고용 제도(또는 기초생활수급자 지원 등)가 있다.",
+    rubric: "① 형식적 평등(모두 동일 대우), ② 실질적 평등(차이를 고려한 약자 배려), ③ 구체적 사례 1가지를 포함하면 정답입니다.",
+    explanation: "현대 민주 국가는 기회의 동등함을 넘어 실질적 평등을 구현하기 위해 노력합니다." },
+  { id: 31, unit: 9, diff: 8, type: 'ESSAY', concept: '권력 분립의 원리와 필요성',
+    prompt: "[서술형 4] 민주주의의 기본 원리 중 '권력 분립의 원리'의 의미를 쓰고, 이 원리가 필요한 까닭을 서술하시오.",
+    keywords: ["나누어","견제","균형","남용","권리"],
+    modelAnswer: "권력 분립의 원리는 국가 권력을 서로 독립된 기관(입법부·행정부·사법부)이 나누어 맡아 견제와 균형을 이루도록 하는 것이다. 국가 권력이 특정인이나 특정 집단에 집중되면 권력을 남용하여 국민의 자유와 권리를 침해할 수 있기 때문에 필요하다.",
+    rubric: "① 권력을 독립된 기관에 나누어 견제와 균형을 이룬다는 의미, ② 권력 남용 방지 및 국민의 자유·권리 보호 목적을 서술하면 정답입니다.",
+    explanation: "권력 분립은 입헌주의와 함께 권력 독점을 막는 핵심 원리입니다." },
+  { id: 32, unit: 9, diff: 7, type: 'ESSAY', concept: '공론장의 의미와 역할',
+    prompt: "[서술형 5] 현대 민주주의의 발전을 위해 강조되는 '공론장'의 의미와 그 역할을 서술하시오.",
+    keywords: ["토론","사회적 합의","정책","조화"],
+    modelAnswer: "공론장은 시민이 합리적 토론을 통해 공공의 문제에 관한 사회적 합의를 만들어 가는 자리이다. 공론장을 통해 시민의 뜻이 정책 결정 과정에 잘 전달되고, 서로 존중하며 사익과 공익을 조화시킬 수 있다.",
+    rubric: "시민이 합리적 토론으로 사회적 합의를 도출하는 자리라는 의미와, 정책 반영·공익 실현 역할을 서술하면 정답입니다.",
+    explanation: "공론장은 대의제의 한계를 보완하는 핵심적인 시민 참여 공간입니다." },
+  { id: 33, unit: 9, diff: 8, type: 'MC', concept: '대의제의 의의와 보완',
+    prompt: "현대 민주주의에서 대의제의 의의와 한계 보완 방안을 바르게 연결한 것은?",
+    options: ["의의: 모든 시민의 직접 통치 실현 / 보완: 언론과 집회의 자유 축소","의의: 거대·복잡한 사회에서 국민 자치 실현 / 보완: 공청회·국민 투표·공론장 활성화","의의: 선거 비용의 완전한 제거 / 보완: 선출직 공직자의 임기 종신제 보장","의의: 소수 엘리트의 독점적 지배 확립 / 보완: 정당 제도의 폐지"],
+    answer: 1, explanation: "대의제는 거대·복잡한 현대 국가에서 현실적으로 국민 자치를 실현하는 의의가 있으며, 시민 참여 제도와 공론장 활성화로 한계를 보완합니다." },
 
-  // ================= 10단원 (34~67) =================
-  {id:34, unit:"10", diff:6, type:"MC", q:"다음 중 선거의 기능에 대한 설명으로 옳지 않은 것은?", opts:["정치를 담당할 대표자를 선출한다.","선출된 대표자에게 민주적 정당성을 부여한다.","직무를 소홀히 한 대표자를 다음 선거에서 심판하여 통제한다.","국회의 입법 절차를 대신하여 법률을 직접 제정한다."], ans:3, exp:"법률 제정은 국회의 고유 권한이며, 선거는 대표자 선출·정당성 부여·통제·주권 행사 기능을 합니다."},
-  {id:35, unit:"10", diff:7, type:"MC", q:"다음 학급 선거 규정 중 위반하는 선거 원칙이 바르게 연결된 것은?\n「학급 임원 선거에서 전교 회장에게는 2표를 주고, 지각한 학생에게는 투표권을 주지 않기로 했다.」", opts:["전교 회장 2표 — 평등 선거 위반 / 지각생 투표권 박탈 — 보통 선거 위반","전교 회장 2표 — 직접 선거 위반 / 지각생 투표권 박탈 — 비밀 선거 위반","전교 회장 2표 — 보통 선거 위반 / 지각생 투표권 박탈 — 평등 선거 위반","전교 회장 2표 — 비밀 선거 위반 / 지각생 투표권 박탈 — 직접 선거 위반"], ans:0, exp:"표의 가치를 다르게 주는 것은 평등 선거 위반, 합리적 이유 없이 일정 자격을 박탈하는 것은 보통 선거 위반입니다."},
-  {id:36, unit:"10", diff:7, type:"OX", q:"칠판에 후보자 이름을 적어 두고 각 유권자가 자신의 이름이 적힌 스티커를 지지 후보 옆에 붙이게 하는 방식은 '직접 선거' 원칙에 위배된다.", ans:1, exp:"본인이 직접 붙였으므로 직접 선거는 지켰으나, 누가 누구에게 투표했는지 드러나므로 '비밀 선거' 원칙에 위배됩니다."},
-  {id:37, unit:"10", diff:7, type:"MC", q:"우리나라의 선거권 및 정당 가입 연령에 대한 설명으로 옳은 것은?", opts:["선거권은 19세 이상, 정당 가입은 18세 이상부터 가능하다.","선거권은 18세 이상, 정당 가입은 16세 이상부터 가능하다.","선거권과 정당 가입 모두 20세 이상부터 가능하다.","선거권은 16세 이상, 정당 가입은 18세 이상부터 가능하다."], ans:1, exp:"우리나라는 만 18세 이상부터 선거권을 가지며, 만 16세 이상부터 정당에 가입할 수 있습니다."},
-  {id:38, unit:"10", diff:7, type:"MC", q:"선거 과정에서 '정당'이 수행하는 핵심 역할로 가장 적절한 것은?", opts:["선거인 명부를 작성하고 투표용지를 인쇄한다.","유권자의 지지를 얻기 위해 후보자를 공천하고 공약과 정책을 개발한다.","개표소에서 투표지의 유·무효를 최종 판정한다.","재판을 통해 선거 사범에게 형벌을 선고한다."], ans:1, exp:"선거 관리·개표는 선거관리위원회, 재판은 법원의 역할이며 정당은 후보자 공천과 공약·정책 개발을 담당합니다."},
-  {id:39, unit:"10", diff:6, type:"OX", q:"선거 과정에서 유권자는 정당의 공약이나 정책에 자신의 의견이 반영되도록 요구할 수 있으며, 지지하는 후보자의 선거 운동에 참여할 수도 있다.", ans:0, exp:"유권자는 정보 수집과 투표뿐 아니라 정책 제안 및 합법적 선거 운동 참여를 통해 정치에 참여할 수 있습니다."},
-  {id:40, unit:"10", diff:7, type:"MC", q:"정치 주체 중 '시민단체'와 '이익 집단'을 구분하는 가장 핵심적인 기준은?", opts:["자발적으로 결성되었는지 여부","공익을 추구하는지, 자기 집단의 이익을 추구하는지 여부","정부에 의견을 전달하는지 여부","구성원이 성인으로만 이루어져 있는지 여부"], ans:1, exp:"시민단체는 사회 전체의 공익을, 이익 집단은 이해관계를 같이하는 자기 집단의 이익을 추구합니다."},
-  {id:41, unit:"10", diff:8, type:"MC", q:"다음 사례의 A~D에 해당하는 정치 주체를 바르게 연결한 것은?\n「지역 상인들로 구성된 A는 케이블카 건설을 촉구했고, 환경 보호를 내세운 B는 반대했다. C는 찬반 양론을 방송으로 보도했고, D는 피해를 줄이는 방안을 선거 공약에 반영했다.」", opts:["A: 이익 집단, B: 시민단체, C: 언론, D: 정당","A: 시민단체, B: 이익 집단, C: 정당, D: 언론","A: 정당, B: 언론, C: 시민단체, D: 이익 집단","A: 이익 집단, B: 정당, C: 언론, D: 시민단체"], ans:0, exp:"상인 단체(자기 집단 이익)=이익 집단, 환경 보호(공익)=시민단체, 방송 보도=언론, 선거 공약 반영=정당입니다."},
-  {id:42, unit:"10", diff:7, type:"MC", q:"다음 국가기관과 정치과정에서의 역할이 잘못 연결된 것은?", opts:["국회 — 정책 수행에 필요한 법률 제정 및 개정","정부 — 국회가 만든 법을 토대로 구체적 정책 수립 및 집행","법원 — 법을 적용하여 분쟁 해결 및 권리 침해 여부 판단","헌법재판소 — 선거인 명부 작성 및 후보자 공천 심사"], ans:3, exp:"선거인 명부 작성은 구·시·군의 장, 후보자 공천은 정당이 담당합니다."},
-  {id:43, unit:"10", diff:7, type:"MC", q:"정치과정의 5단계가 올바른 순서대로 나열된 것은?", opts:["이익 표출 → 이익 집약 → 정책 결정 → 정책 집행 → 정책 평가","이익 집약 → 이익 표출 → 정책 결정 → 정책 집행 → 정책 평가","이익 표출 → 정책 결정 → 이익 집약 → 정책 집행 → 정책 평가","이익 표출 → 이익 집약 → 정책 집행 → 정책 결정 → 정책 평가"], ans:0, exp:"요구 표출(이익 표출) → 요약·대안 마련(이익 집약) → 법·정책 확정(정책 결정) → 실행(정책 집행) → 피드백(정책 평가) 순입니다."},
-  {id:44, unit:"10", diff:8, type:"MC", q:"게임 셧다운제 폐지 과정에서 정당이 '셧다운제의 효과가 미미하고 청소년의 자기 결정권을 침해하므로 폐지를 당의 정책으로 제안한다'고 발표한 단계는?", opts:["이익 표출","이익 집약","정책 결정","정책 집행"], ans:1, exp:"정당이나 언론 등이 다양한 요구를 모아 요약하고 정책 대안으로 정리하는 단계는 '이익 집약'입니다."},
-  {id:45, unit:"10", diff:6, type:"OX", q:"정치과정에서 시민이 집행된 정책에 대해 내리는 '정책 평가'의 결과는 일회성으로 끝나지 않고 다시 새로운 이익 표출 등 정치과정에 반영된다.", ans:0, exp:"정치과정은 순환적 과정을 거치며 정책 평가 결과가 다음 정책 형성에 다시 반영됩니다."},
-  {id:46, unit:"10", diff:7, type:"MC", q:"지방 자치를 '민주주의의 학교' 또는 '풀뿌리 민주주의'라고 부르는 까닭으로 가장 적절한 것은?", opts:["모든 지방 자치 단체에 의무적으로 학교를 설립해야 하기 때문이다.","지역 주민이 자기 지역의 일에 스스로 참여하면서 민주주의를 배우고 실천하기 때문이다.","지방 의회가 중앙 정부의 법률을 폐지할 수 있기 때문이다.","지방 자치 단체의 장을 대통령이 직접 임명하기 때문이다."], ans:1, exp:"주민이 생활과 밀접한 지역 문제 해결에 참여하며 민주 시민 의식을 기르고 민주주의를 실천하기 때문입니다."},
-  {id:47, unit:"10", diff:7, type:"MC", q:"지방 자치 제도가 권력 분립의 원리를 실현하는 방식은?", opts:["중앙 정부에 집중된 정치권력을 지방 자치 단체와 나누어 갖게 한다.","지방 의회가 법원의 재판 판결을 취소하게 한다.","지방 자치 단체의 장이 국회의원을 겸직하게 한다.","모든 조례를 대통령이 직접 공포하게 한다."], ans:0, exp:"중앙과 지방 간 수직적 권력 분립을 통해 권력 집중을 방지합니다."},
-  {id:48, unit:"10", diff:8, type:"MC", q:"다음 중 우리나라의 '광역 자치 단체'와 '기초 자치 단체'가 바르게 짝지어진 것은?", opts:["광역: 서울특별시, 경기도 / 기초: 수원시, 강남구","광역: 수원시, 해운대구 / 기초: 부산광역시, 충청남도","광역: 세종특별자치시, 강남구 / 기초: 인천광역시, 연수구","광역: 제주특별자치도, 연수구 / 기초: 대전광역시, 파주시"], ans:0, exp:"광역 자치 단체는 특별시·광역시·특별자치시·도·특별자치도이며, 기초 자치 단체는 시·군·자치구입니다."},
-  {id:49, unit:"10", diff:7, type:"MC", q:"지방 의회와 지방 자치 단체의 장의 권한을 비교한 설명으로 옳은 것은?", opts:["지방 의회는 규칙을 제정하고, 지방 자치 단체의 장은 조례를 제정한다.","지방 의회는 예산을 편성·집행하고, 지방 자치 단체의 장은 예산을 심의·확정한다.","지방 의회는 의결 기관으로서 집행 기관을 견제·감시하고, 지방 자치 단체의 장은 집행 기관으로서 행정 업무를 처리한다.","지방 의회 의원과 지방 자치 단체의 장은 모두 중앙 정부가 임명한다."], ans:2, exp:"지방 의회(의결 기관: 조례 제·개정·폐지, 예산 심의·확정, 견제·감시)와 자치단체장(집행 기관: 규칙 제·개정, 예산안 편성·집행)을 정확히 구분해야 합니다."},
-  {id:50, unit:"10", diff:6, type:"OX", q:"지방 의회가 제정하는 자치 법규인 '조례'는 국가의 법령과 관계없이 지역 사정에 따라 무엇이든 자유롭게 제정할 수 있다.", ans:1, exp:"조례는 반드시 '법령의 범위 안에서' 그 지역의 사무에 관하여 제정해야 합니다."},
-  {id:51, unit:"10", diff:7, type:"MC", q:"다음 중 지역 주민의 참여 제도와 그 내용이 잘못 연결된 것은?", opts:["주민 투표 — 지역의 중요한 결정 사항에 대해 주민이 투표로 의사 표시","주민 소환 — 선출된 공직자를 임기 만료 전에 주민 투표로 해임","주민 조례 발안 — 주민이 직접 지방 의회에 조례 입법안을 청구","주민 참여 예산제 — 지방 의회가 편성한 예산을 주민이 직접 집행하고 회계 감사"], ans:3, exp:"주민 참여 예산제는 예산 '편성' 과정에 주민이 참여해 의견을 반영하는 제도이며, 집행은 집행 기관이 합니다."},
-  {id:52, unit:"10", diff:8, type:"MC", q:"다음 사례에 해당하는 주민 참여 제도는?\n「○○시 옴부즈맨으로 선발된 주민 A씨는 도로·환경 분야 고충 민원을 접수해 독립적이고 중립적인 입장에서 조사한 뒤 시에 해결 방안을 제시하였다.」", opts:["시민 옴부즈맨 제도","주민 소환 제도","공청회 제도","주민 조례 발안 제도"], ans:0, exp:"행정기관의 잘못된 처분 등으로부터 시민의 권익을 보호하고 고충을 처리하는 독립적 제도는 시민 옴부즈맨 제도입니다."},
-  {id:53, unit:"10", diff:7, type:"OX", q:"'주민 청원'은 지역 주민이 자신의 의견이나 요구 사항을 지방 자치 단체에 문서로 제출하는 참여 방법이다.", ans:0, exp:"주민 청원은 문서로 의견이나 요구 사항을 제출해 지역 정책에 반영하도록 요청하는 제도입니다."},
-  {id:54, unit:"10", diff:7, type:"MC", q:"'공청회'에 대한 설명으로 가장 적절한 것은?", opts:["국가기관이나 지자체가 마련한 정책·대안을 공개 설명하고 관련자들의 다양한 의견을 듣는 공개회의이다.","선거일 당일 투표소에 갈 수 없는 유권자를 위한 사전 투표 절차이다.","지방 자치 단체의 장이 조례안에 대해 거부권을 행사하는 절차이다.","시민단체가 정당에 합병을 신청하는 공식 회의이다."], ans:0, exp:"공청회는 정책 결정 전 이해관계자와 전문가, 주민들의 의견을 공개적으로 수렴하는 자리입니다."},
-  {id:55, unit:"10", diff:8, type:"MC", q:"1990년대 이전에는 시장·군수·도지사를 대통령이 임명했으나, 오늘날에는 주민 선거로 선출한다. 이러한 변화로 기대할 수 있는 효과로 가장 거리가 먼 것은?", opts:["지역 주민의 요구와 특성에 맞는 정책 추진이 쉬워진다.","단체장이 중앙 정부보다 지역 주민의 눈치를 살피며 책임 행정을 하게 된다.","주민들의 지역 문제에 대한 관심과 주인의식이 높아진다.","중앙 정부의 모든 권한이 소멸하여 국가 전체의 통일성이 완전히 사라진다."], ans:3, exp:"지방 자치는 중앙과 지방의 조화와 권력 분립을 추구하는 것이지 중앙 정부의 권한을 소멸시키는 제도가 아닙니다."},
-  {id:56, unit:"10", diff:7, type:"MC", q:"선거 과정 한눈에 보기 순서에서 '후보자 등록'과 '투표' 사이에 이루어지는 핵심 활동은?", opts:["선거 운동 및 텔레비전 토론회·방송 연설","개표소 이송 및 투표지 유·무효 판정","당선인 결정 및 당선증 교부","국회의 법률안 의결"], ans:0, exp:"선거인 명부 작성 → 후보자 등록 → 선거 운동 → 투표 → 개표 → 당선인 결정 순으로 진행됩니다."},
-  {id:57, unit:"10", diff:8, type:"MC", q:"영화 「스윙보트」나 2008년 강원도 ○○군수 재검표 사례처럼 단 한 표 차이로 당선자가 결정되는 사례가 강조하는 선거의 가치는?", opts:["유권자 한 표의 중요성과 주권 행사 책임","비밀 선거의 예외 인정 필요성","이익 집단의 선거 개입 정당성","간접 선거의 우월성"], ans:0, exp:"'투표는 총알보다 강하다'는 말처럼 유권자 한 표가 공동체의 운명과 대표자 선출을 결정할 수 있음을 보여줍니다."},
-  {id:58, unit:"10", diff:6, type:"OX", q:"이익 집단은 전문적인 지식을 바탕으로 사회문제의 해결책을 제시하기도 하지만, 자기 집단의 이익을 추구하는 과정에서 공익과 부딪히기도 한다.", ans:0, exp:"이익 집단은 정책 전문성 제공이라는 순기능과 집단 이기주의로 인한 공익 충돌이라는 역기능을 함께 지닙니다."},
-  {id:59, unit:"10", diff:7, type:"MC", q:"학교에서 교복 변경을 위해 '학생들의 불편 의견 제기 → 대의원회에서 의견 요약 및 건의 → 학교 운영 위원회 결정 → 새 교복 도입'의 절차를 거쳤다. 이 중 '대의원회'가 수행한 단계는?", opts:["이익 표출","이익 집약","정책 결정","정책 집행"], ans:1, exp:"학생들의 개별 의견을 모아 요약하고 대안을 정리해 전달한 대의원회는 이익 집약 단계를 수행했습니다."},
-  {id:60, unit:"10", diff:8, type:"MC", q:"부산광역시 ○○구 의회가 관광 산업 발전을 위해 '반려동물 동반 여행 활성화 조례안'을 제정한 사례에서 알 수 있는 지방 자치의 장점은?", opts:["지역의 고유한 특성과 주민 요청을 반영한 맞춤형 정책을 펼칠 수 있다.","중앙 정부가 모든 지방 의회의 조례안을 직접 작성해 준다.","지방 자치 단체의 장이 의회의 동의 없이 예산을 마음대로 쓸 수 있다.","모든 기초 자치 단체가 전국적으로 똑같은 조례만 시행하게 된다."], ans:0, exp:"지역별 여건과 주민의 필요에 맞춘 창의적이고 효과적인 지역 정책을 추진할 수 있습니다."},
-  {id:61, unit:"10", diff:7, type:"MC", q:"다음 중 정치 주체로서 '개인'이 정치에 참여하는 방법으로 옳지 않은 것은?", opts:["선거에 직접 출마하거나 투표에 참여한다.","서명 운동이나 합법적인 집회에 참여한다.","언론 매체나 누리집을 통해 정책에 대한 의견을 개진한다.","사적인 이익을 위해 타인의 투표용지를 대신 기표한다."], ans:3, exp:"대리 투표는 직접 선거 원칙을 위반하는 불법 행위입니다."},
-  {id:62, unit:"10", diff:6, type:"OX", q:"우리나라 국회의원 선거에서 정당에 대한 비례대표 투표는 각 정당의 득표 비율에 따라 당선인을 결정한다.", ans:0, exp:"지역구 후보는 최다 득표자가 당선되며, 정당 투표는 득표 비율에 따라 의석을 배분합니다."},
-  {id:63, unit:"10", diff:8, type:"ESSAY", q:"[서술형] 민주 선거의 4대 기본 원칙을 모두 쓰고, 그중 '보통 선거'와 '평등 선거'의 차이점을 서술하시오.", keywords:["보통","평등","직접","비밀","나이","가치"], model:"민주 선거의 4대 기본 원칙은 보통 선거, 평등 선거, 직접 선거, 비밀 선거이다. 보통 선거는 일정 나이 이상의 모든 국민에게 선거권을 부여하는 원칙이고, 평등 선거는 모든 유권자에게 동등한 가치의 투표권을 부여하는 원칙이다.", exp:"핵심 키워드: 보통·평등·직접·비밀 선거 / 일정 나이 이상 모두 부여(보통) vs 동등한 투표 가치 부여(평등)"},
-  {id:64, unit:"10", diff:8, type:"ESSAY", q:"[서술형] 정치 주체 중 '시민단체'와 '이익 집단'의 공통점과 차이점을 목적과 관심 분야를 중심으로 서술하시오.", keywords:["공익","이익","자발적","분야"], model:"두 집단 모두 시민들이 자발적으로 결성해 정책 결정 과정에 영향력을 행사하는 정치 주체라는 공통점이 있다. 그러나 시민단체는 사회 모든 분야의 공익 추구를 목적으로 하는 반면, 이익 집단은 자기 집단의 이익과 관련된 분야에 관심을 두고 집단 이익 추구를 목적으로 한다는 차이가 있다.", exp:"핵심 키워드: 공익 추구·사회 모든 분야(시민단체) vs 자기 집단 이익 추구·관련 분야(이익 집단)"},
-  {id:65, unit:"10", diff:8, type:"ESSAY", q:"[서술형] 정치과정의 5단계를 순서대로 쓰고, 그중 '이익 표출'과 '이익 집약'의 차이를 서술하시오.", keywords:["표출","집약","정책 결정","정책 집행","정책 평가","요약"], model:"정치과정은 이익 표출 → 이익 집약 → 정책 결정 → 정책 집행 → 정책 평가 순으로 이루어진다. 이익 표출은 개인이나 집단이 요구 사항을 자유롭게 표현하는 단계이고, 이익 집약은 정당이나 언론 등이 다양한 요구를 모아 요약하고 대안을 제시하는 단계이다.", exp:"핵심 키워드: 5단계 순서 / 요구 표현(표출) vs 요구 수집·요약·대안 제시(집약)"},
-  {id:66, unit:"10", diff:8, type:"ESSAY", q:"[서술형] 지방 자치 단체를 구성하는 두 기관(지방 의회, 지방 자치 단체의 장)의 성격과 주요 역할을 각각 서술하시오.", keywords:["의결","집행","조례","규칙","예산"], model:"지방 의회는 의결 기관으로 조례의 제정·개정·폐지, 예산 심의·확정, 집행 기관 견제·감시를 담당한다. 지방 자치 단체의 장은 집행 기관으로 규칙 제정·개정, 예산안 편성 및 집행, 지역 행정 업무 처리를 담당한다.", exp:"핵심 키워드: 의결 기관·조례·심의 확정·견제(지방 의회) vs 집행 기관·규칙·편성 및 집행(자치단체장)"},
-  {id:67, unit:"10", diff:7, type:"OX", q:"우리나라의 '100원 택시 제도' 사례에서 대중교통이 불편한 주민들이 불편을 호소한 것은 이익 표출, 군 의회가 조례안을 의결한 것은 정책 결정에 해당한다.", ans:0, exp:"주민의 요구 제기는 이익 표출, 지방 의회의 조례 의결은 정책 결정 단계입니다."},
+  // ==================== UNIT 10 ====================
+  { id: 34, unit: 10, diff: 6, type: 'MC', concept: '선거의 기능',
+    prompt: "다음 사례를 통해 가장 뚜렷하게 확인할 수 있는 선거의 기능은?",
+    passage: "유권자들은 지난 4년간 경제 실정과 공약 미이행에 대한 책임을 물어 집권당 후보들을 낙선시키고 야당 후보들에게 표를 몰아주었다.",
+    options: ["대표자 선출 기능","대표자 통제(심판) 기능","법률 제정 및 사법 심사 기능","직접 민주주의의 전면 시행 기능"],
+    answer: 1, explanation: "대표자가 역할을 제대로 수행하지 못할 때 다음 선거에서 지지를 철회하여 교체하는 것은 선거의 '대표자 통제(심판) 기능'입니다." },
+  { id: 35, unit: 10, diff: 7, type: 'MC', concept: '민주 선거의 4대 원칙 위반 사례',
+    prompt: "다음 학급 임원 선거 규정안 (가)~(라)가 위반한 민주 선거의 기본 원칙을 바르게 연결한 것은?",
+    passage: "(가) 세 번 이상 지각한 학생에게는 투표권을 주지 않는다.\n(나) 학급 임원 경력이 있는 학생에게는 2표를 행사하게 한다.\n(다) 선거 당일 결석하는 학생은 친한 친구가 대신 투표할 수 있다.\n(라) 칠판에 적힌 후보자 이름 옆에 투표자의 이름표를 붙이게 한다.",
+    options: ["(가) 보통 선거 - (나) 평등 선거 - (다) 직접 선거 - (라) 비밀 선거","(가) 평등 선거 - (나) 보통 선거 - (다) 비밀 선거 - (라) 직접 선거","(가) 직접 선거 - (나) 비밀 선거 - (다) 보통 선거 - (라) 평등 선거","(가) 비밀 선거 - (나) 직접 선거 - (다) 평등 선거 - (라) 보통 선거"],
+    answer: 0, explanation: "(가) 자격 제한은 보통 선거 위반, (나) 차등 투표권은 평등 선거 위반, (다) 대리 투표는 직접 선거 위반, (라) 기명 투표는 비밀 선거 위반입니다." },
+  { id: 36, unit: 10, diff: 8, type: 'MC', concept: '선거 원칙 심화 분석',
+    prompt: "선거구별 인구 편차가 지나치게 커서 A 선거구는 유권자 1만 명당 1명, B 선거구는 유권자 10만 명당 1명의 국회의원을 선출한다면, 이는 어떤 선거 원칙을 훼손한 것인가?",
+    options: ["보통 선거 원칙","평등 선거 원칙","직접 선거 원칙","비밀 선거 원칙"],
+    answer: 1, explanation: "표의 수(1인 1표)뿐만 아니라 '표의 가치(등가성)'도 동등해야 하므로, 인구 편차로 한 표의 가치가 달라지는 것은 평등 선거 원칙 위반입니다." },
+  { id: 37, unit: 10, diff: 6, type: 'OX', concept: '재외국민 선거와 보통 선거',
+    prompt: "중앙선거관리위원회가 외국에 체류 중인 우리나라 국민에게도 선거 참여 방법을 안내하여 투표할 수 있게 하는 것은 보통 선거 원칙을 실현하기 위한 노력이다.",
+    options: ["O", "X"], answer: 0, explanation: "O입니다. 해외에 거주한다는 이유로 일정 나이 이상 국민의 선거권을 제한하지 않고 보장하는 것은 보통 선거 원칙에 부합합니다." },
+  { id: 38, unit: 10, diff: 7, type: 'MC', concept: '선거 과정의 순서',
+    prompt: "우리나라의 일반적인 선거 진행 과정을 순서대로 바르게 나열한 것은?",
+    passage: "㉠ 후보자 등록  ㉡ 선거인 명부 작성  ㉢ 투·개표 실시  ㉣ 공식 선거 운동  ㉤ 당선인 결정",
+    options: ["㉠ → ㉡ → ㉣ → ㉢ → ㉤","㉡ → ㉠ → ㉣ → ㉢ → ㉤","㉡ → ㉣ → ㉠ → ㉢ → ㉤","㉠ → ㉣ → ㉡ → ㉢ → ㉤"],
+    answer: 1, explanation: "구·시·군의 장의 선거인 명부 작성(㉡) → 선관위 후보자 등록(㉠) → 선거 운동(㉣) → 투표 및 개표(㉢) → 당선인 결정(㉤) 순으로 진행됩니다." },
+  { id: 39, unit: 10, diff: 7, type: 'MC', concept: '정당의 역할: 공천과 공약',
+    prompt: "선거 과정에서 '정당'이 수행하는 핵심 역할로 가장 적절한 것은?",
+    options: ["투표지의 유·무효를 최종 판정하고 선거인 명부를 작성한다.","유권자가 선호하는 후보자를 공천하고 여론을 반영한 공약과 정책을 개발한다.","정권 획득을 포기하고 오직 특정 직업군의 경제적 이익만을 대변한다.","선거 기간 중 후보자의 TV 토론회 방송을 금지하여 과열을 막는다."],
+    answer: 1, explanation: "정당은 정권 획득을 목적으로 하며, 선거에서 후보자를 공식 추천(공천)하고 여론을 수렴한 공약·정책을 개발하여 유권자의 지지를 호소합니다." },
+  { id: 40, unit: 10, diff: 6, type: 'OX', concept: '선거권과 정당 가입 연령',
+    prompt: "우리나라는 만 18세 이상이면 선거권을 행사할 수 있고, 만 16세 이상이면 정당에 가입하여 정치 활동을 할 수 있다.",
+    options: ["O", "X"], answer: 0, explanation: "O입니다. 2020년부터 선거권 연령이 18세 이상으로, 2022년부터 정당 가입 연령이 16세 이상으로 하향되어 청소년의 정치 참여 폭이 넓어졌습니다." },
+  { id: 41, unit: 10, diff: 7, type: 'MC', concept: '국가기관의 역할 구분',
+    prompt: "정치에 참여하는 대표적인 국가기관의 역할을 바르게 연결한 것은?",
+    options: ["국회: 법을 적용하여 분쟁 해결 / 정부: 법률 제정 / 법원: 정책 집행","국회: 법률 제정 및 개정 / 정부: 정책 수립 및 법 집행 / 법원: 법 적용 및 분쟁 해결","국회: 예산안 편성 및 집행 / 정부: 위헌 법률 심판 / 법원: 조례 제정","국회: 행정 업무 처리 / 정부: 범죄자 형량 선고 / 법원: 후보자 공천"],
+    answer: 1, explanation: "국회(입법부)는 법률 제·개정, 정부(행정부)는 정책 수립·법 집행, 법원(사법부)은 법 적용·재판을 담당합니다." },
+  { id: 42, unit: 10, diff: 8, type: 'MC', concept: '정치 주체 사례 분류',
+    prompt: "다음 글의 A~D에 해당하는 정치 주체를 순서대로 바르게 나열한 것은?",
+    passage: "○○시 해상 케이블카 건설 사업을 두고 지역 상인들로 구성된 A는 경제 활성화를 이유로 찬성하였고, 환경 보호와 공익을 추구하는 B는 생태계 훼손을 우려하며 반대하였다. C는 방송을 통해 양측의 입장을 보도하여 여론을 형성하였고, D는 피해 최소화 대책을 다음 지방 선거 공약에 반영하기로 하였다.",
+    options: ["A: 시민단체, B: 이익 집단, C: 정당, D: 언론","A: 이익 집단, B: 시민단체, C: 언론, D: 정당","A: 정당, B: 언론, C: 시민단체, D: 이익 집단","A: 이익 집단, B: 정당, C: 언론, D: 시민단체"],
+    answer: 1, explanation: "지역 상인 단체(A)는 자기 집단 이익을 추구하는 이익 집단, 공익 추구 단체(B)는 시민단체, 보도·여론 형성(C)은 언론, 선거 공약 반영(D)은 정당입니다." },
+  { id: 43, unit: 10, diff: 7, type: 'MC', concept: '시민단체와 이익 집단의 비교',
+    prompt: "시민단체와 이익 집단을 비교한 설명으로 옳지 않은 것은?",
+    options: ["시민단체는 사회 전체의 공익 실현을 목적으로 시민들이 자발적으로 결성한다.","이익 집단은 이해관계를 같이하는 사람들이 자기 집단의 이익을 정치에 반영하려 한다.","이익 집단은 전문적 지식을 바탕으로 정책 대안을 제시하는 순기능도 가진다.","시민단체와 이익 집단 모두 선거에 후보자를 공천하여 정권 획득을 목표로 한다."],
+    answer: 3, explanation: "선거에 후보자를 공천하여 정권 획득을 목적으로 하는 정치 주체는 '정당'이며, 시민단체와 이익 집단은 정권 획득을 목적으로 하지 않습니다." },
+  { id: 44, unit: 10, diff: 8, type: 'MC', concept: '정치과정 5단계 사례 분석',
+    prompt: "다음 게임 셧다운제 폐지 과정을 정치과정의 단계에 맞게 바르게 연결한 것은?",
+    passage: "(가) 학부모와 게임업체가 셧다운제의 실효성과 형평성 문제를 제기하며 폐지를 요구하였다.\n(나) ○○당은 청소년의 자기 결정권 침해 등을 지적하며 셧다운제 폐지를 당의 정책으로 제안하였다.\n(다) 국회가 강제적 셧다운제를 폐지하는 「청소년 보호법」 개정안을 의결하였다.\n(라) 시민들이 폐지 이후 게임 과의존 청소년을 위한 상담·치유 프로그램 운영을 요구하고 평가하였다.",
+    options: ["(가) 이익 표출 - (나) 이익 집약 - (다) 정책 결정 - (라) 정책 평가","(가) 이익 집약 - (나) 이익 표출 - (다) 정책 집행 - (라) 정책 결정","(가) 이익 표출 - (나) 정책 결정 - (다) 정책 집행 - (라) 이익 집약","(가) 정책 평가 - (나) 이익 집약 - (다) 정책 결정 - (라) 이익 표출"],
+    answer: 0, explanation: "요구 표현(이익 표출) → 정당의 정책화(이익 집약) → 국회 의결(정책 결정) → 정부 시행(정책 집행) → 시민의 평가·환류(정책 평가) 순입니다." },
+  { id: 45, unit: 10, diff: 7, type: 'MC', concept: '학교 내 정치과정',
+    prompt: "학교에서 교복 변경이 이루어지는 과정에서 '학생 대의원회'가 학생들의 불편 의견을 모아 학교 운영 위원회에 전달하는 활동은 정치과정의 어느 단계에 해당하는가?",
+    options: ["이익 표출","이익 집약","정책 집행","정책 평가"],
+    answer: 1, explanation: "개별 학생들의 불만(이익 표출)을 대의원회가 하나로 모으고 정리해 대안을 제시하는 것은 '이익 집약' 단계입니다." },
+  { id: 46, unit: 10, diff: 6, type: 'OX', concept: '지방 자치의 별칭과 의의',
+    prompt: "지방 자치는 지역 주민이 스스로 지역 문제를 처리하며 민주주의를 배우고 실천한다는 점에서 '민주주의의 학교' 또는 '풀뿌리 민주주의'라고 불린다.",
+    options: ["O", "X"], answer: 0, explanation: "O입니다. 지방 자치는 중앙 권력 집중을 막고 수직적 권력 분립을 실현하며 시민의 민주적 역량을 기르는 풀뿌리 민주주의입니다." },
+  { id: 47, unit: 10, diff: 7, type: 'MC', concept: '광역 자치 단체와 기초 자치 단체',
+    prompt: "우리나라 지방 자치 단체의 계층 구분이 바르게 짝지어진 것은?",
+    options: ["광역 자치 단체: 시·군·자치구 / 기초 자치 단체: 특별시·광역시·도","광역 자치 단체: 특별시·광역시·특별자치시·도 / 기초 자치 단체: 시·군·자치구","광역 자치 단체: 지방 의회 / 기초 자치 단체: 지방 자치 단체의 장","광역 자치 단체: 읍·면·동 / 기초 자치 단체: 시·군·구"],
+    answer: 1, explanation: "우리나라 지방 자치 단체는 광역 자치 단체(특별시·광역시·특별자치시·도·특별자치도)와 기초 자치 단체(시·군·자치구)로 나뉩니다." },
+  { id: 48, unit: 10, diff: 8, type: 'MC', concept: '지방 의회 vs 지방 자치 단체의 장',
+    prompt: "'100원 택시 제도' 도입 과정에서 ○○군의 지방 의회와 군수(지방 자치 단체의 장)가 수행한 역할을 바르게 구분한 것은?",
+    options: ["지방 의회: 100원 택시 조례안 의결 및 예산 심의·확정 / 군수: 예산안 편성 및 콜센터 운영 집행","지방 의회: 규칙 제정 및 예산 집행 / 군수: 조례 제정 및 의회 감시","지방 의회: 행정 업무 직접 처리 / 군수: 법령과 무관한 독자적 법률 제정","지방 의회: 주민 소환 투표 실시 / 군수: 대법원 판결 파기"],
+    answer: 0, explanation: "지방 의회(의결 기관)는 조례 제·개정·폐지와 예산 심의·확정, 집행 기관 감시를 맡고, 자치단체장(집행 기관)은 규칙 제·개정과 예산 편성·집행을 맡습니다." },
+  { id: 49, unit: 10, diff: 7, type: 'MC', concept: '조례와 규칙의 차이',
+    prompt: "지방 자치 단체의 자치 법규인 '조례'에 대한 설명으로 옳은 것은?",
+    options: ["지방 자치 단체의 장이 단독으로 제정하고 폐지한다.","헌법이나 법률보다 상위 효력을 가지므로 법령을 위반해도 유효하다.","법령의 범위 안에서 지역 사무에 관하여 지방 의회가 제정하는 법이다.","중앙 정부의 국회가 전국에 동일하게 적용하기 위해 제정한다."],
+    answer: 2, explanation: "조례는 '법령의 범위 안에서' 그 지역의 사무에 관하여 지방 의회가 제정하는 자치 법규입니다." },
+  { id: 50, unit: 10, diff: 7, type: 'MC', concept: '주민 참여 예산제',
+    prompt: "다음 사례에 나타난 주민 참여 제도의 의의로 가장 적절한 것은?",
+    passage: "주민들의 제안을 반영해 학교 앞 횡단보도에 아동 교통사고 예방용 '옐로카펫'을 설치하고, 낡은 등굣길 옹벽을 벽화 거리로 조성하는 데 지역 예산을 투입하였다.",
+    options: ["예산 편성 과정에 주민이 참여하여 투명성·민주성·공정성을 높인다.","선출직 공직자를 임기 중에 투표로 파면하여 책임을 묻는다.","행정기관의 위법한 처분에 대해 법원이 손해 배상을 판결한다.","지방 의회를 해산하고 중앙 정부가 직접 예산을 집행하게 한다."],
+    answer: 0, explanation: "주민 참여 예산제는 지역 예산 편성 과정에 주민이 직접 제안·심사하여 예산 운용의 투명성과 민주성을 높이는 제도입니다." },
+  { id: 51, unit: 10, diff: 8, type: 'MC', concept: '주민 참여 제도 종합 비교',
+    prompt: "지역 주민의 지방 자치 참여 제도에 대한 설명으로 옳지 않은 것은?",
+    options: ["주민 투표: 지역의 중요 결정 사항이나 정책에 대해 주민이 투표로 의사 표시를 한다.","주민 소환: 선출된 공직자가 직무를 잘 수행하지 못할 때 주민 투표로 해임할 수 있다.","주민 조례 발안: 지역 주민이 직접 지방 의회에 조례의 제정·개정·폐지를 청구할 수 있다.","주민 청원: 행정기관으로부터 독립된 중립 기구가 민원을 직권 조사해 처분을 취소하는 제도이다."],
+    answer: 3, explanation: "④는 '시민 옴부즈맨 제도'에 대한 설명이며, '주민 청원'은 지역 주민이 자신의 의견이나 요구 사항을 지방 자치 단체에 문서로 제출하는 제도입니다." },
+  { id: 52, unit: 10, diff: 6, type: 'OX', concept: '시민 옴부즈맨 제도',
+    prompt: "시민 옴부즈맨 제도는 행정기관의 잘못된 행정 처분 등으로부터 시민의 권리와 이익을 보호하고, 행정기관과 시민 간의 갈등을 완화하기 위한 제도이다.",
+    options: ["O", "X"], answer: 0, explanation: "O입니다. 시민 옴부즈맨은 독립적이고 중립적인 입장에서 시민의 고충 민원을 조사하고 시정 방안을 제시합니다." },
+  { id: 53, unit: 10, diff: 7, type: 'MC', concept: '공청회의 의미',
+    prompt: "국가기관이나 지방 자치 단체가 정책이나 대안을 마련한 뒤 이를 공개적으로 설명하고 이해관계자·전문가·주민들의 의견을 듣는 공개회의는?",
+    options: ["공청회","국민 소환","주민 조례 발안","헌법 소원"],
+    answer: 0, explanation: "정책 결정을 앞두고 이해관계자와 전문가, 시민의 의견을 공개적으로 수렴하는 제도는 '공청회'입니다." },
+  { id: 54, unit: 10, diff: 8, type: 'MC', concept: '1990년대 이후 지방 자치 부활',
+    prompt: "1990년대 이전에는 도지사·시장·군수를 대통령이 임명했으나, 오늘날에는 지역 주민의 선거로 선출하게 된 가장 핵심적인 까닭은?",
+    options: ["중앙 집권 체제를 강화하여 행정 명령의 일사불란함을 높이기 위해서","지역 주민의 의사를 반영해 지역의 일을 주민 스스로 처리하는 지방 자치를 실현하기 위해서","지방 의회의 권한을 폐지하고 자치단체장에게 모든 입법권을 집중하기 위해서","선거 비용을 절감하고 정당의 지방 정치 개입을 완전히 차단하기 위해서"],
+    answer: 1, explanation: "지역 주민이 직접 대표를 선출해야 주민의 요구가 행정에 반영되고 진정한 지방 자치(주민 자치)가 실현되기 때문입니다." },
+  { id: 55, unit: 10, diff: 7, type: 'MC', concept: '언론의 정치적 기능',
+    prompt: "정치과정에서 '언론'이 수행하는 기능으로 옳지 않은 것은?",
+    options: ["정치적 사건과 정책에 관한 정보를 신속하게 시민에게 전달한다.","정책에 대한 해설과 비판을 제공하여 건전한 여론 형성에 기여한다.","국가기관과 정치 권력이 올바르게 작동하는지 감시하고 견제한다.","국회를 대신하여 법률안을 최종 의결하고 공포하는 권한을 가진다."],
+    answer: 3, explanation: "법률안 의결은 국회, 공포는 대통령의 권한입니다. 언론은 정보 전달·여론 형성·권력 감시 역할을 합니다." },
+  { id: 56, unit: 10, diff: 8, type: 'MC', concept: '10단원 종합 함정 문제',
+    prompt: "다음 중 옳은 설명만을 있는 대로 고른 것은?",
+    passage: "ㄱ. 정당은 공익이 아니라 오직 특정 집단의 사적 이익만을 추구하는 단체이다.\nㄴ. 유권자는 정당의 공약에 자신의 의견이 반영되도록 요구하거나 선거 운동에 참여할 수 있다.\nㄷ. 정치과정에서 시민의 정책 평가 결과는 다시 새로운 이익 표출로 이어져 정치과정에 반영된다.\nㄹ. 우리나라의 모든 기초 자치 단체는 특별시·광역시·도로 구성된다.",
+    options: ["ㄱ, ㄴ","ㄴ, ㄷ","ㄱ, ㄷ, ㄹ","ㄴ, ㄷ, ㄹ"],
+    answer: 1, explanation: "ㄱ 정당은 공익을 추구하며 정권 획득을 목표로 합니다. ㄹ 특별시·광역시·도는 '광역 자치 단체'이고, 시·군·자치구가 '기초 자치 단체'입니다." },
+  { id: 57, unit: 10, diff: 6, type: 'OX', concept: '공약과 공천 구분',
+    prompt: "정당에서 선거에 출마할 후보자를 공식적으로 추천하는 것을 '공약'이라고 하고, 국민에게 제시하는 정책 내용을 '공천'이라고 한다.",
+    options: ["O", "X"], answer: 1, explanation: "X입니다. 서로 반대로 설명되어 있습니다. 후보자 공식 추천이 '공천', 국민에게 약속하는 정책 내용이 '공약'입니다." },
+  { id: 58, unit: 10, diff: 7, type: 'MC', concept: '선거의 정당성 부여 기능',
+    prompt: "공정한 선거를 통해 선출된 대표자가 시민의 동의와 지지를 바탕으로 정책을 추진할 수 있게 되는 것은 선거의 어떤 기능 때문인가?",
+    options: ["대표자에게 정당성 부여","사법권의 독립 보장","직접 민주주의의 대체","이익 집단의 해산"],
+    answer: 0, explanation: "주권자인 시민의 선택을 받아 선출됨으로써 대표자는 통치 행위에 대한 '정당성'을 확보하게 됩니다." },
+  { id: 59, unit: 10, diff: 7, type: 'MC', concept: '이익 집단의 순기능과 역기능',
+    prompt: "이익 집단의 활동에 대한 평가로 가장 적절한 것은?",
+    options: ["전문적인 지식을 바탕으로 정책의 문제점을 지적하고 해결책을 제시하기도 한다.","언제나 사회 전체의 공익만을 우선하므로 공익과 충돌할 가능성이 전혀 없다.","선거에 직접 후보자를 내세워 내각을 구성하는 것을 목표로 한다.","법원의 판결에 불복할 때 대법원에 상고할 수 있는 유일한 주체이다."],
+    answer: 0, explanation: "이익 집단은 자기 집단의 이익 추구 과정에서 공익과 충돌(역기능)할 수 있지만, 전문성을 바탕으로 정책 대안을 제시하는 순기능도 수행합니다." },
+  { id: 60, unit: 10, diff: 8, type: 'MC', concept: '지방 자치의 필요성 사례',
+    prompt: "부산광역시 ○○구의회가 관광 산업이 발달한 지역 특성을 살려 전국 최초로 '반려동물 동반 여행 활성화 조례안'을 제정한 사례가 보여 주는 지방 자치의 장점은?",
+    options: ["지역마다 처한 상황과 특성에 맞는 맞춤형 정책을 자율적으로 추진할 수 있다.","전국 모든 지역에 획일적인 기준을 적용하여 행정 편의를 높일 수 있다.","중앙 정부의 예산 지원을 받지 않고도 국방·외교 사무를 처리할 수 있다.","지방 의회의 의결 없이 구청장이 모든 예산을 독자적으로 집행할 수 있다."],
+    answer: 0, explanation: "지역마다 처한 여건과 문제가 다르므로 해당 지역 주민과 지방 자치 단체가 자율적으로 지역 특성에 맞는 정책을 펴는 것이 효과적입니다." },
+  { id: 61, unit: 10, diff: 7, type: 'ESSAY', concept: '민주 선거 4대 원칙 설명',
+    prompt: "[서술형 6] 민주 선거의 4대 기본 원칙 중 '보통 선거'와 '평등 선거'의 의미를 각각 구분하여 서술하시오.",
+    keywords: ["일정 나이","모든 국민","동등","가치","1인 1표"],
+    modelAnswer: "보통 선거는 일정 나이 이상의 모든 국민에게 재산·성별·학력 등에 관계없이 선거권을 부여해야 한다는 원칙이고, 평등 선거는 모든 유권자에게 1인 1표 등 동등한 가치의 투표권을 주어야 한다는 원칙이다.",
+    rubric: "① 보통 선거(일정 나이 이상 모든 국민에게 선거권 부여)와 ② 평등 선거(유권자 표의 수와 가치 동등)를 구분하여 서술하면 정답입니다.",
+    explanation: "누구에게 투표권을 줄 것인가(보통 선거)와 표의 가치를 어떻게 볼 것인가(평등 선거)를 구분해 기억하세요." },
+  { id: 62, unit: 10, diff: 8, type: 'ESSAY', concept: '시민단체와 이익 집단의 차이',
+    prompt: "[서술형 7] 정치 주체로서 '시민단체'와 '이익 집단'의 가장 큰 차이점을 목적과 관심 분야 측면에서 서술하시오.",
+    keywords: ["공익","자기 집단","이익","사회 전체"],
+    modelAnswer: "시민단체는 사회 전체의 공익을 추구하며 사회의 모든 분야에 관심을 두는 반면, 이익 집단은 이해관계를 같이하는 자기 집단의 이익을 추구하며 주로 자기 집단의 이익과 관련된 분야에 관심을 둔다.",
+    rubric: "① 시민단체(공익 추구, 사회 전반 관심)와 ② 이익 집단(자기 집단 이익 추구, 관련 분야 관심)의 대비가 드러나면 정답입니다.",
+    explanation: "공익 추구 여부와 관심 영역의 범위가 두 집단을 가르는 핵심 기준입니다." },
+  { id: 63, unit: 10, diff: 7, type: 'ESSAY', concept: '정치과정 5단계와 의의',
+    prompt: "[서술형 8] 시민의 요구가 정책으로 만들어지고 환류되는 '정치과정'의 5단계를 순서대로 쓰고, 정치과정이 민주주의 발전에 기여하는 바를 서술하시오.",
+    keywords: ["이익 표출","이익 집약","정책 결정","정책 집행","정책 평가"],
+    modelAnswer: "정치과정은 '이익 표출 → 이익 집약 → 정책 결정 → 정책 집행 → 정책 평가' 순으로 이루어진다. 이를 통해 시민은 자신의 의견을 정책에 반영하고 정치권력을 견제·감시함으로써 민주주의를 발전시킬 수 있다.",
+    rubric: "5단계(이익 표출-이익 집약-정책 결정-정책 집행-정책 평가)를 순서대로 적고, 시민 의견 반영 또는 권력 감시 의의를 서술하면 정답입니다.",
+    explanation: "정치과정은 일방통행이 아니라 정책 평가를 통해 다시 투입되는 순환 과정입니다." },
+  { id: 64, unit: 10, diff: 8, type: 'ESSAY', concept: '지방 자치가 민주주의의 학교인 이유',
+    prompt: "[서술형 9] 지방 자치를 '민주주의의 학교' 또는 '풀뿌리 민주주의'라고 부르는 까닭을 서술하시오.",
+    keywords: ["주민","스스로","참여","권력 분립","실천"],
+    modelAnswer: "지역 주민이 스스로 지역의 일을 처리하고 참여하는 과정을 통해 민주주의의 원리를 직접 배우고 실천할 수 있으며, 중앙 정부에 집중된 권력을 분산시켜 권력 분립을 실현하기 때문이다.",
+    rubric: "주민이 지역 문제에 직접 참여하며 민주주의를 배우고 실천한다는 점(또는 중앙 권력 분산)을 서술하면 정답입니다.",
+    explanation: "일상 속 가까운 지역 문제 해결 경험이 민주 시민 역량의 밑거름이 됩니다." },
+  { id: 65, unit: 10, diff: 8, type: 'ESSAY', concept: '지방 의회와 자치단체장의 관계',
+    prompt: "[서술형 10] 우리나라 지방 자치 단체에서 '지방 의회'와 '지방 자치 단체의 장'의 지위(기관 성격)와 주요 권한을 비교하여 서술하시오.",
+    keywords: ["의결","조례","집행","규칙","예산"],
+    modelAnswer: "지방 의회는 의결 기관으로서 조례를 제정·개정·폐지하고 예산을 심의·확정하며 집행 기관을 견제·감시한다. 반면 지방 자치 단체의 장은 집행 기관으로서 규칙을 제정하고 예산안을 편성·집행하며 지역의 행정 업무를 처리한다.",
+    rubric: "지방 의회(의결 기관·조례 제정·예산 심의)와 자치단체장(집행 기관·규칙 제정·예산 편성 및 집행)을 바르게 대비하면 정답입니다.",
+    explanation: "지방 수준에서도 의결 기관과 집행 기관 간의 견제와 균형이 작동합니다." },
+  { id: 66, unit: 10, diff: 7, type: 'OX', concept: '사전 투표 제도와 선거 원칙',
+    prompt: "선거일에 피치 못할 사정으로 투표하기 어려운 유권자에게 사전에 미리 투표할 수 있도록 보장하는 제도는 보통 선거와 직접 선거 원칙을 실질적으로 뒷받침한다.",
+    options: ["O", "X"], answer: 0, explanation: "O입니다. 부재자나 선거일 불가피한 사정이 있는 유권자 본인이 직접 투표할 수 있도록 기회를 넓혀 줍니다." },
+  { id: 67, unit: 10, diff: 7, type: 'MC', concept: '유권자의 합리적 선택 기준',
+    prompt: "민주시민의 자격을 갖춘 유권자가 선거에서 대표자를 선택할 때 고려해야 할 기준으로 가장 적절하지 않은 것은?",
+    options: ["후보자가 제시한 공약의 실현 가능성과 타당성","후보자의 도덕성, 인품 및 공직 수행 능력","정당이 추구하는 정책 방향과 과거 의정 활동 성과","후보자의 지연·학연 및 개인적인 금품·향응 제공 여부"],
+    answer: 3, explanation: "금품·향응 제공은 불법 선거 운동이며, 지연·학연이 아닌 공약·인품·능력을 기준으로 투표해야 합니다." },
 
-  // ================= 11단원 (68~100) =================
-  {id:68, unit:"11", diff:6, type:"MC", q:"정의의 여신상이 들고 있는 '저울'과 '칼'이 각각 상징하는 의미로 옳은 것은?", opts:["저울: 공정성과 정의 실현 / 칼: 법의 강제성과 제재","저울: 도덕적 양심 / 칼: 자발적 실천","저울: 경제적 이윤 / 칼: 사적 자치","저울: 입법권 / 칼: 행정권"], ans:0, exp:"저울은 형평과 공정한 판단(정의)을, 칼은 법을 어겼을 때 가해지는 강제적 제재를 상징합니다."},
-  {id:69, unit:"11", diff:7, type:"MC", q:"도덕과 구별되는 '법'의 특징으로 옳은 것을 <보기>에서 모두 고른 것은?\nㄱ. 개인과 집단이 반드시 따라야 하는 강제성을 띤다.\nㄴ. 위반할 경우 국가에 의한 제재를 받는다.\nㄷ. 행위의 결과보다 내면의 양심과 동기를 우선 판단 기준으로 삼는다.", opts:["ㄱ, ㄴ","ㄱ, ㄷ","ㄴ, ㄷ","ㄱ, ㄴ, ㄷ"], ans:0, exp:"ㄷ은 도덕의 특징입니다. 법은 겉으로 드러난 구체적 행위와 그 결과를 중시합니다."},
-  {id:70, unit:"11", diff:6, type:"OX", q:"위험에 처한 사람을 자신에게 특별한 위험이 없음에도 구조하지 않은 경우 처벌하자는 '착한 사마리아인 법' 논쟁은 도덕적 의무를 법으로 강제할 것인가에 관한 논쟁이다.", ans:0, exp:"생명 보호를 위해 법적 강제가 필요하다는 입장과 도덕의 영역을 법으로 강제하면 개인의 자유를 침해한다는 입장이 맞섭니다."},
-  {id:71, unit:"11", diff:7, type:"MC", q:"법이 추구하는 궁극적 목적인 '정의'에 대한 설명으로 가장 적절한 것은?", opts:["모든 사람을 조건과 상황에 관계없이 무조건 똑같이 대우하는 것","'같은 것은 같게, 다른 것은 다르게' 대우하여 동등한 대우와 노력에 합당한 몫을 보장하는 것","사회적 약자보다 강자의 권리를 우선 보호하는 것","국가 권력의 편의를 위해 개인의 기본권을 제한하는 것"], ans:1, exp:"정의는 동등한 인간으로서의 대우와 각자 노력·책임에 합당한 몫을 얻게 하는 원칙입니다."},
-  {id:72, unit:"11", diff:7, type:"MC", q:"사형에 해당하는 살인죄에 대해 공소 시효(일정 기간이 지나면 처벌할 수 없는 제도)를 적용하지 않도록 법을 개정한 주된 목적은?", opts:["범죄자의 인권만을 절대적으로 보호하기 위해","시간이 지나도 중대 범죄에 합당한 처벌을 받게 하여 정의를 실현하기 위해","형사 재판 절차를 생략하기 위해","민사 재판의 손해 배상액을 늘리기 위해"], ans:1, exp:"반인륜적 중범죄자가 시간 경과로 처벌을 피하는 것을 막아 정의를 실현하기 위함입니다."},
-  {id:73, unit:"11", diff:7, type:"MC", q:"다음 생활 속 사례에 적용되는 법의 영역이 바르게 연결된 것은?\n(가) 만 18세가 되어 혼인 신고를 한다.\n(나) 타인의 재물을 훔쳐 절도죄로 처벌받는다.\n(다) 선거에 참여하고 언론·출판의 자유를 보장받는다.", opts:["(가) 사법(민법) — (나) 공법(형법) — (다) 공법(헌법)","(가) 공법(헌법) — (나) 사법(상법) — (다) 사회법(노동법)","(가) 사회법 — (나) 사법(민법) — (다) 공법(형법)","(가) 사법(상법) — (나) 공법(헌법) — (다) 사회법(경제법)"], ans:0, exp:"혼인·가족 관계는 사법(민법), 범죄와 처벌은 공법(형법), 기본권 보장은 공법(헌법)입니다."},
-  {id:74, unit:"11", diff:8, type:"MC", q:"갑이 을에게 돈을 빌린 뒤 갚지 않았다. (A) 형편이 어려워 못 갚은 경우와 (B) 처음부터 갚을 생각 없이 속여 빌린 경우에 적용되는 법 영역의 차이는?", opts:["(A)는 사법(민법)상 채무 불이행 문제이고, (B)는 공법(형법)상 사기죄가 성립할 수 있다.","(A)는 공법(형법) 문제이고, (B)는 사법(상법) 문제이다.","(A)와 (B) 모두 사회법(경제법)만 적용된다.","(A)와 (B) 모두 법의 규율 대상이 아닌 도덕 문제이다."], ans:0, exp:"단순 채무 불이행은 개인 간 재산 분쟁(민법/민사), 기망 의도가 있는 사기는 범죄(형법/형사)에 해당합니다."},
-  {id:75, unit:"11", diff:6, type:"OX", q:"'헌법'은 국민의 기본권을 규정하고 국가기관의 구성과 운영 원리를 담고 있는 한 나라의 최고법으로, 공법에 속한다.", ans:0, exp:"헌법은 국가와 국민 간의 공적 관계를 다루는 최고법이자 공법입니다."},
-  {id:76, unit:"11", diff:7, type:"MC", q:"다음 중 '사회법'이 등장하게 된 역사적·사회적 배경으로 가장 적절한 것은?", opts:["산업 혁명과 자본주의 발달로 빈부 격차와 열악한 노동 환경 등 사회 문제가 심화되었다.","고대 아테네에서 직접 민주주의가 붕괴하였다.","국가기관 간의 권한 분쟁이 급증하였다.","개인 간의 혼인과 상속 분쟁을 국가가 금지하려 하였다."], ans:0, exp:"시민 혁명 이후 자유방임적 자본주의가 발달하면서 발생한 노동·빈곤·독점 문제를 해결하기 위해 국가가 사적 영역에 개입하며 사회법이 등장했습니다."},
-  {id:77, unit:"11", diff:8, type:"MC", q:"사회법의 세 가지 영역과 해당 법률이 바르게 연결된 것은?", opts:["노동법: 근로기준법, 최저임금법 / 사회 보장법: 국민건강보험법, 국민연금법 / 경제법: 소비자기본법","노동법: 민법, 상법 / 사회 보장법: 헌법, 형법 / 경제법: 근로기준법","노동법: 소비자기본법 / 사회 보장법: 최저임금법 / 경제법: 국민기초생활 보장법","노동법: 국민연금법 / 사회 보장법: 상법 / 경제법: 형법"], ans:0, exp:"노동법(근로기준법·최저임금법), 사회 보장법(국민기초생활 보장법·국민건강보험법·국민연금법), 경제법(독점규제 및 공정거래에 관한 법률·소비자기본법) 구분을 꼭 익혀 두세요."},
-  {id:78, unit:"11", diff:7, type:"MC", q:"다음 사례에 적용되는 사회법 법률을 순서대로 바르게 연결한 것은?\n(가) 업무상 부상으로 입원 치료 중인 근로자를 부당 해고하였다.\n(나) 파손된 물건을 산 소비자가 사업자에게 환불을 요구한다.\n(다) 경제적 어려움으로 수술을 못 받는 저소득층에게 의료 급여를 지원한다.", opts:["(가) 근로기준법 — (나) 소비자기본법 — (다) 국민기초생활 보장법","(가) 소비자기본법 — (나) 국민기초생활 보장법 — (다) 근로기준법","(가) 국민기초생활 보장법 — (나) 근로기준법 — (다) 소비자기본법","(가) 상법 — (나) 형법 — (다) 민법"], ans:0, exp:"업무상 부상 휴업 기간 해고 제한은 근로기준법, 물품 하자 피해 보상은 소비자기본법, 저소득층 의료 급여는 국민기초생활 보장법입니다."},
-  {id:79, unit:"11", diff:6, type:"OX", q:"사회법은 공법과 사법의 중간적인 성격을 띠며, 현대 복지 국가로 나아갈수록 그 중요성이 점차 감소하고 있다.", ans:1, exp:"사회법은 현대 복지 국가에서 사회적 약자 보호와 인간다운 생활 보장을 위해 중요성이 더욱 커지고 있습니다."},
-  {id:80, unit:"11", diff:7, type:"MC", q:"'민사 재판'과 '형사 재판'을 비교한 설명으로 옳지 않은 것은?", opts:["민사 재판은 개인 간의 재산·신분 다툼을 해결하기 위한 재판이다.","형사 재판은 범죄 행위의 유무죄를 가리고 형벌의 종류와 형량을 결정한다.","민사 재판은 원고의 소장 제출로 시작되며, 형사 재판은 검사의 기소로 시작된다.","폭행이나 절도 같은 범죄 사건은 민사 재판만을 통해 형벌을 선고한다."], ans:3, exp:"범죄 행위에 대한 유무죄 판단과 형벌 선고는 형사 재판에서 이루어집니다."},
-  {id:81, unit:"11", diff:8, type:"MC", q:"영화 「해리포터」의 위즌가모트 법정에서 마법부 장관이 판사이자 검사를 겸하고 배심원이 모두 마법부 직원으로 구성된 상황이 공정한 재판이 될 수 없는 가장 큰 이유는?", opts:["사법권의 독립이 보장되지 않고 재판이 행정 권력에 종속되어 있기 때문이다.","공개 재판주의를 지나치게 엄격히 지켰기 때문이다.","증거 재판주의에 따라 물적 증거만 인정했기 때문이다.","심급 제도를 통해 3심까지 재판 기회를 주었기 때문이다."], ans:0, exp:"행정 권력(마법부 장관)이 재판까지 담당하면 사법권의 독립이 훼손되어 공정한 판결을 기대할 수 없습니다."},
-  {id:82, unit:"11", diff:7, type:"MC", q:"우리 헌법 조항 중 '법관은 헌법과 법률에 의하여 그 양심에 따라 독립하여 심판한다'와 '법관은 징계 처분에 의하지 아니하고는 파면·정직 등 불리한 처분을 받지 아니한다'가 공통으로 보장하려는 것은?", opts:["사법권의 독립과 법관의 신분 보장","행정부의 입법권 강화","공개 재판주의의 예외 인정","검사의 기소 독점권"], ans:0, exp:"법관이 외부 세력의 압력이나 신분상 불이익 걱정 없이 공정하게 재판하도록 사법권의 독립을 보장하는 조항입니다."},
-  {id:83, unit:"11", diff:6, type:"OX", q:"'공개 재판주의'는 재판의 심리와 판결 과정을 일반 국민에게 공개함으로써 불공정한 재판이나 재판 당사자의 인권 침해를 방지하기 위한 원칙이다.", ans:0, exp:"헌법 제109조에 따라 재판의 심리와 판결을 공개하여 재판의 공정성을 감시할 수 있게 합니다."},
-  {id:84, unit:"11", diff:7, type:"MC", q:"적법한 절차를 거치지 않고 불법으로 수집한 증거는 재판에서 증거로 인정하지 않는 원칙과 가장 밀접한 것은?", opts:["증거 재판주의","심급 제도","지방 자치의 원리","사법 자치의 원칙"], ans:0, exp:"증거 재판주의는 적법한 절차에 따라 수집한 객관적 증거를 바탕으로 사실을 인정하고 판결해야 한다는 원칙입니다."},
-  {id:85, unit:"11", diff:7, type:"MC", q:"우리나라의 심급 제도에서 1심 법원 판결에 불복하여 2심 법원에 재판을 청구하는 것과 2심 판결에 불복하여 대법원에 청구하는 것을 순서대로 바르게 부르는 말은?", opts:["항소 — 상고","상고 — 항소","기소 — 항소","청원 — 상고"], ans:0, exp:"1심 불복 → 2심 청구는 '항소', 2심 불복 → 대법원(3심) 청구는 '상고'입니다."},
-  {id:86, unit:"11", diff:8, type:"MC", q:"갑이 토지를 침범한 돌담에 빨간 페인트로 표시를 해 재물손괴죄로 기소되었으나, 1·2심 유죄 판결을 대법원이 파기하여 무죄 취지로 되돌린 사례가 보여주는 제도의 의의는?", opts:["심급 제도를 통해 법관의 오판 가능성을 최소화하고 국민의 권리를 보호한다.","대법원 판결에 불복하면 4심 헌법 재판을 다시 청구할 수 있다.","검사가 판결 내용을 직접 수정할 수 있다.","공개 재판주의보다 비공개 재판이 항상 유리하다."], ans:0, exp:"여러 심급에서 다시 심리함으로써 잘못된 판결을 바로잡아 국민의 기본권을 보호할 수 있습니다."},
-  {id:87, unit:"11", diff:7, type:"MC", q:"다음 중 14세 미만 소년이 범죄를 저질렀을 때 우리나라 법의 적용에 대한 설명으로 옳은 것은?", opts:["형사 미성년자로서 형벌을 부과하지 않으며, 10세 이상 14세 미만은 소년법에 따라 보호 처분을 받는다.","성인과 똑같이 사형이나 무기징역을 선고한다.","아무런 법적 조치나 보호 처분도 전혀 받지 않는다.","민사 재판에서만 징역형을 선고한다."], ans:0, exp:"우리나라 형법상 14세 미만은 형벌을 부과하지 않으나, 10세 이상 14세 미만(촉법소년)은 소년법에 따른 보호 처분을 받습니다."},
-  {id:88, unit:"11", diff:6, type:"OX", q:"어린이 보호 구역에서 속도를 줄이거나 감염병 확진 학생의 등교를 중지하는 것은 모두 일상생활 속 질서와 안전을 지키기 위한 법의 규율 사례이다.", ans:0, exp:"교통법규, 감염병 예방법, 관람 등급제 등 우리의 일상생활 전반이 법의 보호와 규율을 받습니다."},
-  {id:89, unit:"11", diff:7, type:"MC", q:"다음 중 '상법'이 규율하는 생활 영역으로 가장 적절한 것은?", opts:["기업의 설립과 활동, 상거래 활동","범죄 행위의 성립 요건과 형벌","혼인·이혼 및 부모와 자녀 간의 친족 관계","저소득층에 대한 생계 급여 및 의료 급여 지급"], ans:0, exp:"상법은 기업과 상거래 관계를 다루는 사법의 한 영역입니다."},
-  {id:90, unit:"11", diff:8, type:"MC", q:"법의 기능 세 가지를 바르게 묶은 것은?", opts:["개인의 권리 보호, 분쟁 해결 및 예방, 사회 질서 유지","정권 획득, 후보자 공천, 여론 형성","예산안 편성, 조례 제정, 행정 집행","양심의 가책 유발, 도덕적 교화, 자발적 선행 유도"], ans:0, exp:"법은 권리 보호, 분쟁 해결 및 예방, 사회 질서 유지를 통해 궁극적으로 정의를 실현합니다."},
-  {id:91, unit:"11", diff:7, type:"OX", q:"재판은 법원이 구체적 분쟁에 법을 적용해 옳고 그름을 판결하는 과정이며, 분쟁 해결을 위한 새로운 법률을 제정하는 과정이 아니다.", ans:0, exp:"법률 제정은 입법부(국회)의 역할이고, 법원은 기존 법을 적용해 판결하는 사법 작용을 담당합니다."},
-  {id:92, unit:"11", diff:8, type:"MC", q:"민사 재판 절차와 형사 재판 절차에 관한 설명으로 옳은 것은?", opts:["민사 재판은 원고의 소장 제출과 피고의 답변서 제출, 변론 절차를 거쳐 판사가 판결한다.","형사 재판은 피해자가 직접 판결문을 작성하여 피고인에게 벌금을 징수한다.","민사 재판에서는 피고인에게 징역형이나 금고형을 선고할 수 있다.","형사 재판에서는 증거 없이 검사의 주장만으로 유죄를 확정한다."], ans:0, exp:"민사 재판은 원고와 피고의 주장과 증거(변론)를 거쳐 손해 배상이나 권리 의무를 판결합니다."},
-  {id:93, unit:"11", diff:7, type:"MC", q:"김병로 초대 대법원장이 이승만 대통령의 판결 불만에 대해 '판결이 잘못됐다고 생각하면 절차를 밟아 항소하시오'라고 맞선 일화가 강조하는 가치는?", opts:["외부 권력의 압력에 굴하지 않는 사법권의 독립","행정부의 사법부 통제 권한","심급 제도의 폐지 필요성","비공개 재판의 우월성"], ans:0, exp:"국가 최고 권력자의 간섭에도 법과 양심에 따라 재판하는 사법권의 독립을 지켜낸 대표적 사례입니다."},
-  {id:94, unit:"11", diff:6, type:"OX", q:"사법(私法)은 개인과 개인 간의 사적인 생활 관계를 다루는 법으로, 대표적으로 민법과 상법이 있다.", ans:0, exp:"민법(가족·재산 관계)과 상법(기업·상거래 관계)이 대표적인 사법입니다."},
-  {id:95, unit:"11", diff:8, type:"ESSAY", q:"[서술형] '도덕'과 비교하여 '법'이 가지는 세 가지 특징을 강제성, 위반 시 제재, 판단 기준을 중심으로 서술하시오.", keywords:["강제성","국가","제재","행위","결과"], model:"법은 도덕과 달리 반드시 따라야 하는 강제성을 띠고, 위반할 경우 국가에 의한 제재를 받으며, 내면의 양심이나 동기보다 겉으로 드러난 구체적 행위와 그 결과를 판단 기준으로 삼는다.", exp:"핵심 키워드: 강제성 있음 / 국가에 의한 제재 / 겉으로 드러난 행위와 결과 중시"},
-  {id:96, unit:"11", diff:8, type:"ESSAY", q:"[서술형] 법을 규율 영역에 따라 구분할 때 '공법', '사법', '사회법'의 의미와 대표 법률을 각각 한 가지씩 서술하시오.", keywords:["공적","사적","약자","헌법","민법","근로기준법"], model:"공법은 국가와 개인 또는 국가기관 간 공적 관계를 다루는 법(헌법, 형법)이고, 사법은 개인 간의 사적 관계를 다루는 법(민법, 상법)이다. 사회법은 사회적·경제적 약자를 보호하기 위해 국가가 사적 영역에 개입하는 법(근로기준법, 국민기초생활 보장법, 소비자기본법 등)이다.", exp:"핵심 키워드: 공적 관계(헌법·형법) / 사적 관계(민법·상법) / 약자 보호·국가 개입(근로기준법·소비자기본법 등)"},
-  {id:97, unit:"11", diff:8, type:"ESSAY", q:"[서술형] '사회법'이 등장하게 된 배경과 사회법이 추구하는 목적을 서술하시오.", keywords:["자본주의","빈부 격차","개입","약자","인간다운 생활"], model:"산업화와 자본주의 발달 과정에서 빈부 격차가 심화되고 열악한 노동 환경 등 사회 문제가 발생하자, 이를 해결하기 위해 국가가 개인 간의 사적 영역에 개입하면서 사회법이 등장하였다. 사회법은 사회적·경제적 약자를 보호하고 모든 국민의 인간다운 생활을 보장하는 것을 목적으로 한다.", exp:"핵심 키워드: 산업화·자본주의 발달·빈부 격차 / 국가 개입 / 사회적·경제적 약자 보호·인간다운 생활 보장"},
-  {id:98, unit:"11", diff:8, type:"ESSAY", q:"[서술형] '민사 재판'과 '형사 재판'의 목적과 대상의 차이를 서술하시오.", keywords:["개인","분쟁","범죄","유무죄","형벌"], model:"민사 재판은 개인과 개인 사이에 발생한 재산이나 신분 등의 분쟁을 해결하여 침해된 권리를 구제하는 재판이고, 형사 재판은 범죄 행위의 유무죄를 판단하고 형벌의 종류와 형량을 결정하는 재판이다.", exp:"핵심 키워드: 개인 간 재산·신분 분쟁 해결(민사) vs 범죄 유무죄 판단·형벌 결정(형사)"},
-  {id:99, unit:"11", diff:8, type:"ESSAY", q:"[서술형] 공정한 재판을 위한 제도 중 '심급 제도'의 의미와 목적, 그리고 '항소'와 '상고'의 차이를 서술하시오.", keywords:["여러 번","오판","항소","상고","1심","2심"], model:"심급 제도는 급을 달리하는 법원에서 여러 번(원칙적으로 3심까지) 재판을 받게 하여 법관의 오판 가능성을 최소화하고 공정한 재판을 실현하는 제도이다. 1심 판결에 불복해 2심 재판을 청구하는 것을 항소라 하고, 2심 판결에 불복해 대법원에 재판을 청구하는 것을 상고라고 한다.", exp:"핵심 키워드: 급을 달리하는 법원에서 여러 번 재판·오판 최소화 / 1심→2심(항소), 2심→3심(상고)"},
-  {id:100, unit:"11", diff:7, type:"MC", q:"다음 중 법의 목적과 기능에 대한 설명으로 옳지 않은 것은?", opts:["법이 실현하려는 궁극적 목적은 정의이다.","법은 개인의 권리를 보호하고 침해된 권리를 구제하는 기준을 제시한다.","법은 분쟁을 사후에 해결할 뿐 사전에 예방하는 기능은 없다.","법은 옳고 그름의 판단 기준을 제시하여 사회 질서를 유지한다."], ans:2, exp:"법은 발생한 분쟁을 해결할 뿐만 아니라 행동 기준을 미리 제시하여 분쟁을 사전에 예방하는 기능도 수행합니다."}
+  // ==================== UNIT 11 ====================
+  { id: 68, unit: 11, diff: 6, type: 'MC', concept: '법과 도덕의 차이',
+    prompt: "사회 규범으로서 '도덕'과 구별되는 '법'의 특징을 바르게 설명한 것은?",
+    options: ["개인의 내면적인 양심과 동기를 가장 중요한 판단 기준으로 삼는다.","강제성이 없으므로 위반하더라도 사회적 비난이나 양심의 가책만 받는다.","겉으로 드러난 구체적 행위와 결과를 중시하며 위반 시 국가가 제재를 가한다.","모든 사회 구성원이 자발적으로만 지키며 국가기관은 구속하지 못한다."],
+    answer: 2, explanation: "법은 강제성을 지닌 국가 규범으로, 행위와 결과를 기준으로 판단하며 위반 시 형벌이나 손해배상 등 국가에 의한 제재를 가합니다." },
+  { id: 69, unit: 11, diff: 7, type: 'MC', concept: '착한 사마리아인 법 논쟁',
+    prompt: "다음 글에서 '착한 사마리아인 법'의 도입을 반대하는 측의 논거로 가장 적절한 것은?",
+    passage: "위험에 처한 사람을 구조하지 않은 사람을 처벌하는 '착한 사마리아인 법'을 두고, 생명과 안전을 위해 필요하다는 입장과 도입에 신중해야 한다는 입장이 맞서고 있다.",
+    options: ["도덕적 의무를 법으로 강제하면 개인의 자유가 과도하게 제한될 수 있다.","법에는 원래 강제성이 없으므로 처벌 조항을 만들 수 없다.","타인의 생명을 구조하는 행위는 도덕적 규범과 전혀 관련이 없다.","법을 도입하면 국가의 제재 수단이 완전히 사라진다."],
+    answer: 0, explanation: "착한 사마리아인 법 반대 측은 본래 도덕의 영역인 구조 의무를 법으로 강제할 경우 개인의 행동의 자유를 침해할 우려가 있다고 봅니다." },
+  { id: 70, unit: 11, diff: 6, type: 'OX', concept: '일상생활과 법의 관계',
+    prompt: "출생 신고, 혼인 가능 연령, 상속과 같은 가족생활은 개인의 사적인 영역이므로 법의 규율을 받지 않고 오직 도덕과 관습에 의해서만 결정된다.",
+    options: ["O", "X"], answer: 1, explanation: "X입니다. 출생·혼인·이혼·상속 등 가족생활 역시 민법 등 법에 정해진 기준과 절차를 따릅니다." },
+  { id: 71, unit: 11, diff: 7, type: 'MC', concept: '법의 목적: 정의 실현',
+    prompt: "법이 추구하는 궁극적 목적인 '정의'에 대한 설명으로 가장 적절한 것은?",
+    options: ["사회적 지위나 재산이 많은 사람에게 더 유리한 판결을 내리는 것이다.","모든 사람을 조건과 상황에 관계없이 무조건 기계적으로 똑같이 처벌하는 것이다.","'같은 것은 같게, 다른 것은 다르게' 대우하여 동등한 대우와 노력에 합당한 몫을 얻게 하는 것이다.","강자의 권리를 보호하기 위해 약자의 기본권을 제한하는 것이다."],
+    answer: 2, explanation: "정의는 '같은 것은 같게, 다른 것은 다르게' 대우하는 원칙으로, 범죄에는 신분·재산 차별 없이 합당한 처벌을, 노력에는 정당한 보상을 보장합니다." },
+  { id: 72, unit: 11, diff: 8, type: 'MC', concept: '살인죄 공소시효 폐지와 법의 목적',
+    prompt: "사형에 해당하는 살인죄에 대해 일정 기간이 지나면 처벌할 수 없던 제도를 폐지한 법 개정의 취지로 가장 적절한 것은?",
+    options: ["시간이 지나더라도 중대한 범죄에 합당한 책임을 묻게 하여 정의를 실현하기 위해서","범죄자의 인권만을 보호하여 국가의 형벌권을 포기하기 위해서","형사 재판을 폐지하고 모든 살인 사건을 민사 재판으로 해결하기 위해서","도덕적 양심의 가책만으로 범죄를 예방하기 위해서"],
+    answer: 0, explanation: "중대한 범죄를 저지른 사람이 시간 경과를 이유로 처벌을 면하는 것은 정의에 어긋나므로 법 개정을 통해 정의 실현을 도모한 것입니다." },
+  { id: 73, unit: 11, diff: 7, type: 'MC', concept: '법의 기능',
+    prompt: "다음 중 법의 기능에 대한 설명으로 옳지 않은 것은?",
+    options: ["국가 권력이나 타인에 의해 침해된 개인의 권리를 보호하고 구제해 준다.","옳고 그름의 판단 기준을 제시하여 발생한 분쟁을 공정하게 해결한다.","행위의 기준을 미리 알려 주어 분쟁을 예방하고 사회 질서를 유지한다.","분쟁이 발생한 뒤에만 사후적으로 작동하며 분쟁을 예방하는 기능은 없다."],
+    answer: 3, explanation: "법은 분쟁 해결뿐만 아니라 명확한 규범을 제시하여 분쟁을 사전에 '예방'하고 사회 질서를 유지하는 기능도 수행합니다." },
+  { id: 74, unit: 11, diff: 7, type: 'MC', concept: '공법과 사법의 구분',
+    prompt: "다음 일상생활 사례 (가)~(다)에 적용되는 법을 공법과 사법으로 바르게 분류한 것은?",
+    passage: "(가) 만 18세가 된 두 사람이 혼인 신고를 하고 부부가 되었다.\n(나) 타인의 물건을 몰래 훔친 절도범이 체포되어 처벌을 받게 되었다.\n(다) 국민이 헌법이 보장하는 언론·출판의 자유와 집회·결사의 자유를 행사한다.",
+    options: ["(가) 공법 - (나) 공법 - (다) 사법","(가) 사법 - (나) 공법 - (다) 공법","(가) 사법 - (나) 사법 - (다) 공법","(가) 공법 - (나) 사법 - (다) 사법"],
+    answer: 1, explanation: "(가) 혼인은 개인 간 가족 관계이므로 사법(민법), (나) 범죄와 처벌은 국가와 개인 간 공적 관계이므로 공법(형법), (다) 기본권 보장은 공법(헌법)입니다." },
+  { id: 75, unit: 11, diff: 7, type: 'MC', concept: '민법과 상법의 규율 영역',
+    prompt: "다음 중 '사법(私法)'에 속하는 민법과 상법에 대한 설명으로 옳은 것은?",
+    options: ["민법은 범죄의 종류와 형벌의 기준을 규정하는 한 나라의 최고법이다.","상법은 기업의 설립과 활동, 상거래 등 기업 관련 사적 관계를 규율한다.","민법은 국가기관의 구성과 권한 배분을 다루는 대표적인 공법이다.","상법은 저소득층의 의료 급여와 기초 생활을 보장하는 사회 보장법이다."],
+    answer: 1, explanation: "민법(가족·재산 관계)과 상법(기업·상거래 관계)은 모두 개인(법인 포함) 간의 사적인 생활 관계를 다루는 사법입니다." },
+  { id: 76, unit: 11, diff: 8, type: 'MC', concept: '사회법의 등장 배경',
+    prompt: "근대 시민 혁명 이후 자본주의가 발달하면서 '사회법'이 등장하게 된 배경으로 가장 적절한 것은?",
+    options: ["국가 간섭을 최소화한 결과 빈부 격차와 열악한 노동 환경 등 사회 문제가 심화되어 국가의 개입이 필요해졌다.","개인 간의 모든 계약 관계를 없애고 모든 재산을 국유화하기 위해 등장하였다.","근로자의 권리를 축소하고 기업의 독점을 장려하기 위해 만들어졌다.","형법과 헌법을 폐지하고 모든 분쟁을 사법(私法)으로만 해결하기 위해 등장하였다."],
+    answer: 0, explanation: "사적 자치(국가 불간섭) 원칙이 자본가와 노동자 간 불평등·빈부 격차를 심화시키자, 사회적 약자 보호를 위해 국가가 사법 영역에 개입하면서 사회법이 등장했습니다." },
+  { id: 77, unit: 11, diff: 8, type: 'MC', concept: '사회법의 세 가지 영역과 법률',
+    prompt: "다음 사례 (가)~(다)에 적용되는 사회법의 법률을 바르게 연결한 것은?",
+    passage: "(가) 배달 업무 중 교통사고로 입원 치료 중인 근로자에게 회사가 일방적으로 해고를 통보하였다.\n(나) 생활이 어려운 저소득층 수급자에게 건강한 생활 유지에 필요한 의료 급여를 지급한다.\n(다) 파손된 물품을 배송받은 소비자가 사업자에게 교환 및 환불 보상을 요구한다.",
+    options: ["(가) 근로기준법 - (나) 국민기초생활 보장법 - (다) 소비자기본법","(가) 소비자기본법 - (나) 근로기준법 - (다) 국민기초생활 보장법","(가) 상법 - (나) 형법 - (다) 민법","(가) 국민연금법 - (나) 독점규제법 - (다) 헌법"],
+    answer: 0, explanation: "(가)는 노동법(근로기준법), (나)는 사회 보장법(국민기초생활 보장법), (다)는 경제법(소비자기본법)이 적용되는 대표 사례입니다." },
+  { id: 78, unit: 11, diff: 6, type: 'OX', concept: '사회법의 성격과 중요성',
+    prompt: "사회법은 공법과 사법의 중간적인 성격을 띠는 법으로, 현대 복지 국가로 나아갈수록 그 중요성이 더욱 커지고 있다.",
+    options: ["O", "X"], answer: 0, explanation: "O입니다. 사회법은 사법 영역에 공법적 규제가 결합된 중간적 성격의 법이며, 현대 복지 국가에서 핵심적인 역할을 합니다." },
+  { id: 79, unit: 11, diff: 7, type: 'MC', concept: '경제법의 목적',
+    prompt: "사회법 중 「독점규제 및 공정거래에 관한 법률」, 「소비자기본법」 등 '경제법'이 추구하는 핵심 목적으로 가장 적절한 것은?",
+    options: ["대기업의 시장 독점을 보호하여 소규모 기업의 진입을 차단한다.","기업 간의 공정하고 자유로운 경쟁을 보장하고 소비자의 권익을 보호한다.","범죄자에게 징역형이나 벌금형을 선고하여 치안을 유지한다.","노령·질병·실업에 대비한 사회 보험 제도를 운영한다."],
+    answer: 1, explanation: "경제법은 불공정 거래와 독과점을 규제하여 공정한 시장 경쟁을 유도하고 경제적 약자인 소비자를 보호합니다." },
+  { id: 80, unit: 11, diff: 7, type: 'MC', concept: '민사 재판과 형사 재판의 구분',
+    prompt: "다음 두 사건에 해당하는 재판의 종류와 그 특징을 바르게 연결한 것은?",
+    passage: "(가) 갑이 을에게 빌려준 1억 원과 이자를 돌려받기 위해 법원에 소장을 제출하였다.\n(나) 병이 타인을 흉기로 폭행한 혐의로 검사의 기소를 받아 법정에 서게 되었다.",
+    options: ["(가) 형사 재판: 범죄의 유무죄 판단 / (나) 민사 재판: 개인 간 재산 분쟁 해결","(가) 민사 재판: 개인 간 권리·의무 다툼 해결 / (나) 형사 재판: 유무죄 판단 및 형벌 결정","(가) 민사 재판: 검사가 원고가 되어 기소 / (나) 형사 재판: 피해자가 직접 형량 선고","(가) 행정 재판: 국가기관 권한 다툼 / (나) 민사 재판: 손해 배상액 결정"],
+    answer: 1, explanation: "(가)는 개인 간 금전 분쟁이므로 민사 재판(원고·피고), (나)는 범죄 행위에 대한 국가의 형벌권 행사이므로 형사 재판(검사 기소·피고인)입니다." },
+  { id: 81, unit: 11, diff: 8, type: 'MC', concept: '동일 행위와 법 적용의 구분',
+    prompt: "갑이 을에게 돈을 빌린 뒤 갚지 못할 때, '단순히 사업 실패로 형편이 어려워 갚지 못한 경우'와 '처음부터 갚을 의사 없이 속이고 돈을 가로챈(사기) 경우'에 대한 법적 판단으로 옳은 것은?",
+    options: ["두 경우 모두 형법상 사기죄가 성립하여 형사 재판만으로 해결한다.","전자는 주로 민사 재판(채무 불이행)의 대상이 되고, 후자는 형사 재판(사기죄)과 민사 재판의 대상이 된다.","후자는 개인 간의 금전 거래이므로 형법이 전혀 적용되지 않는다.","두 경우 모두 법원의 재판 대상이 아니므로 도덕적 비난만 받는다."],
+    answer: 1, explanation: "단순 채무 불이행은 사법(민법)상 민사 분쟁이지만, 기망 의도가 있는 사기는 공법(형법)상 범죄로서 형사 처벌 대상이 됩니다." },
+  { id: 82, unit: 11, diff: 7, type: 'MC', concept: '사법권의 독립',
+    prompt: "공정한 재판을 위해 우리 헌법이 보장하는 '사법권의 독립'에 대한 설명으로 옳지 않은 것은?",
+    options: ["법관은 헌법과 법률에 의하여 그 양심에 따라 독립하여 심판한다.","법관이 외부 압력에 흔들리지 않도록 헌법으로 법관의 신분을 보장한다.","법원은 국회나 행정부 등 다른 국가기관으로부터 독립하여 운영된다.","대통령이나 국회의원이 판결 내용에 불만이 있으면 판사를 즉시 파면할 수 있다."],
+    answer: 3, explanation: "법관은 탄핵이나 금고 이상의 형 선고에 의하지 않고는 파면되지 않는 등 신분이 엄격히 보장되어 외압으로부터 독립된 재판을 수행합니다." },
+  { id: 83, unit: 11, diff: 7, type: 'MC', concept: '공개 재판주의와 증거 재판주의',
+    prompt: "다음 두 원칙이 공통적으로 추구하는 궁극적인 목적으로 가장 적절한 것은?",
+    passage: "• 공개 재판주의: 누구나 재판 과정을 방청할 수 있도록 심리와 판결을 공개한다.\n• 증거 재판주의: 범죄 사실의 증명은 적법한 절차로 수집한 증거에 의하여야 한다.",
+    options: ["불공정한 재판과 인권 침해를 방지하여 국민의 기본권을 보호한다.","재판 기간을 단축하기 위해 변호인의 변론권을 제한한다.","여론에 따라 유무죄를 결정하여 다수결의 원리를 관철한다.","피고인의 자백만 있으면 다른 증거 없이도 유죄를 확정한다."],
+    answer: 0, explanation: "공개 재판주의(밀실 재판 방지)와 증거 재판주의(불법 증거 배제 및 객관적 입증)는 오판과 인권 침해를 막고 공정한 재판을 실현하기 위한 원칙입니다." },
+  { id: 84, unit: 11, diff: 8, type: 'MC', concept: '심급 제도와 항소·상고',
+    prompt: "우리나라의 심급 제도에 대한 설명으로 옳은 것만을 <보기>에서 고른 것은?",
+    passage: "<보기>\nㄱ. 원칙적으로 급을 달리하는 법원에서 최대 세 번까지 재판을 받을 수 있다.\nㄴ. 1심 법원의 판결에 불복하여 2심 법원에 재판을 청구하는 것을 상고라고 한다.\nㄷ. 2심 법원의 판결에 불복하여 대법원에 재판을 청구하는 것을 항소라고 한다.\nㄹ. 심급 제도는 법관의 오판 가능성을 최소화하여 국민의 기본권을 보장하기 위한 제도이다.",
+    options: ["ㄱ, ㄴ","ㄱ, ㄹ","ㄴ, ㄷ","ㄷ, ㄹ"],
+    answer: 1, explanation: "1심 → 2심 청구는 '항소', 2심 → 3심(대법원) 청구는 '상고'입니다(ㄴ, ㄷ이 서로 바뀌어 설명됨). ㄱ과 ㄹ은 옳은 설명입니다." },
+  { id: 85, unit: 11, diff: 8, type: 'MC', concept: '대법원 파기 판결 사례 분석',
+    prompt: "다음 사례를 통해 알 수 있는 심급 제도의 의의로 가장 적절한 것은?",
+    passage: "토지 경계를 표시하려 돌담에 페인트 화살표를 칠한 갑에 대해 1심과 2심은 재물손괴죄로 유죄를 선고했으나, 3심 대법원은 돌담의 방호 기능에 영향을 미치지 않았다며 원심 판결을 파기하였다.",
+    options: ["하급심에서 잘못 내려진 판결을 상급심에서 바로잡아 억울한 권리 침해를 구제할 수 있다.","1심과 2심의 판결이 같으면 대법원은 사건을 심리할 수 없다.","모든 형사 사건은 대법원에서 1심부터 최종심까지 한 번에 처리한다.","검사가 기소한 사건은 어떤 경우에도 무죄 판결을 내릴 수 없다."],
+    answer: 0, explanation: "여러 심급을 거치며 법리 해석을 다시 검토함으로써 하급심의 오판을 시정하고 국민의 권리를 구제하는 심급 제도의 의의를 보여 줍니다." },
+  { id: 86, unit: 11, diff: 6, type: 'OX', concept: '초대 대법원장 김병로와 사법권 독립',
+    prompt: "초대 대법원장 김병로가 대통령의 판결 불만 표시에 대해 '판결이 잘못됐다고 생각하면 절차를 밟아 항소하시오.'라고 답한 일화는 행정부로부터 사법권의 독립을 지켜 낸 사례이다.",
+    options: ["O", "X"], answer: 0, explanation: "O입니다. 법원의 판결은 오직 사법부 내 상소(항소·상고) 절차를 통해서만 다툴 수 있으며 외부 권력이 개입할 수 없다는 사법권 독립을 보여 줍니다." },
+  { id: 87, unit: 11, diff: 7, type: 'MC', concept: '정의의 여신상 상징',
+    prompt: "법원을 상징하는 정의의 여신상이 한 손에 '저울'을, 다른 한 손에 '칼'을 들고 있는 이유를 바르게 연결한 것은?",
+    options: ["저울: 공정한 판단 기준(정의) / 칼: 법의 강제성과 제재","저울: 경제적 이익의 극대화 / 칼: 도덕적 양심의 자발성","저울: 다수결의 원칙 / 칼: 행정부의 입법권","저울: 비밀 선거의 보장 / 칼: 언론의 자유 제한"],
+    answer: 0, explanation: "저울은 어느 한쪽으로 치우치지 않는 공정한 판단(정의)을, 칼은 법을 어겼을 때 가해지는 국가의 강제력과 제재를 상징합니다." },
+  { id: 88, unit: 11, diff: 7, type: 'MC', concept: '형사 재판 절차',
+    prompt: "형사 재판이 진행되는 일반적인 절차 순서로 가장 적절한 것은?",
+    options: ["피해자 고소(신고) → 검사의 수사 및 기소 → 공판(재판 진행) → 판사의 판결","원고의 소장 제출 → 피고의 답변서 제출 → 변론 → 손해 배상 판결","검사의 판결 선고 → 판사의 범죄 수사 → 변호인의 기소 → 피해자 처벌","대법원 상고 → 고등법원 항소 → 지방법원 1심 → 검사의 기소"],
+    answer: 0, explanation: "범죄 발생 후 수사 및 검사의 기소(공소 제기) → 법정 공판(검사·변호인 공방) → 판사의 유무죄 및 형량 판결 순으로 진행됩니다(②는 민사 재판 절차)." },
+  { id: 89, unit: 11, diff: 6, type: 'OX', concept: '형사 미성년자(촉법소년)',
+    prompt: "우리나라에서는 14세 미만의 소년이 범죄를 저지른 경우 형벌을 부과하지 않으며, 10세 이상 14세 미만인 경우에는 「소년법」에 따라 보호 처분을 받을 수 있다.",
+    options: ["O", "X"], answer: 0, explanation: "O입니다. 형사 미성년자(14세 미만)에게는 형벌 대신 10세 이상일 경우 소년법에 따른 보호 처분이 부과됩니다." },
+  { id: 90, unit: 11, diff: 8, type: 'MC', concept: '공법·사법·사회법 종합 구분',
+    prompt: "다음 법률들을 성격이 같은 것끼리 바르게 묶은 것은?",
+    passage: "㉠ 헌법   ㉡ 민법   ㉢ 형법   ㉣ 상법   ㉤ 최저임금법   ㉥ 국민건강보험법",
+    options: ["공법: ㉠, ㉢ / 사법: ㉡, ㉣ / 사회법: ㉤, ㉥","공법: ㉠, ㉡ / 사법: ㉢, ㉣ / 사회법: ㉤, ㉥","공법: ㉢, ㉤ / 사법: ㉠, ㉡ / 사회법: ㉣, ㉥","공법: ㉠, ㉥ / 사법: ㉡, ㉢ / 사회법: ㉣, ㉤"],
+    answer: 0, explanation: "공법(헌법·형법), 사법(민법·상법), 사회법(최저임금법·국민건강보험법)으로 정확히 구분됩니다." },
+  { id: 91, unit: 11, diff: 7, type: 'MC', concept: '11단원 종합 함정 문제',
+    prompt: "재판에 대한 설명으로 옳지 않은 것은?",
+    options: ["구체적 분쟁에 법을 적용하여 옳고 그름을 판결하는 과정이다.","권익을 침해당한 개인의 권리를 구제하고 사회 질서를 유지한다.","민사 재판은 개인 간 분쟁을, 형사 재판은 범죄 유무죄와 형벌을 다룬다.","재판은 분쟁 해결을 위해 새로운 법률을 제정하는 입법 과정이다."],
+    answer: 3, explanation: "법률을 제정하는 것은 국회의 입법 과정이며, 재판은 이미 만들어진 법을 구체적 사건에 '적용'하여 판단하는 사법 과정입니다." },
+  { id: 92, unit: 11, diff: 7, type: 'OX', concept: '증거 재판주의와 자백',
+    prompt: "증거 재판주의에 따르면 적법한 절차를 거치지 않고 불법적으로 수집한 증거라도 범죄 혐의가 명백하다면 유죄의 증거로 사용할 수 있다.",
+    options: ["O", "X"], answer: 1, explanation: "X입니다. 증거 재판주의는 반드시 '적법한 절차'에 따라 수집된 증거만을 인정하여 수사기관의 인권 침해를 방지합니다." },
+  { id: 93, unit: 11, diff: 7, type: 'ESSAY', concept: '도덕과 법의 차이점',
+    prompt: "[서술형 11] 사회 규범으로서 '도덕'과 '법'의 차이점을 강제성, 위반 시 제재, 판단 기준 중 두 가지 이상을 포함하여 서술하시오.",
+    keywords: ["강제성","국가","제재","양심","행위","결과"],
+    modelAnswer: "도덕은 강제성이 없고 내면의 양심과 동기를 중시하며 위반 시 양심의 가책이나 사회적 비난을 받는다. 반면 법은 반드시 따라야 하는 강제성을 띠며 겉으로 드러난 행위와 결과를 중시하고, 위반 시 국가에 의한 제재를 받는다.",
+    rubric: "강제성 유무, 위반 시 제재 주체(비난 vs 국가 제재), 판단 기준(양심·동기 vs 행위·결과) 중 2가지 이상을 정확히 대비하면 정답입니다.",
+    explanation: "도덕은 내면의 자율적 규범, 법은 외면적 행위를 규율하는 강제적 국가 규범입니다." },
+  { id: 94, unit: 11, diff: 8, type: 'ESSAY', concept: '사회법의 등장 배경과 목적',
+    prompt: "[서술형 12] '사회법'이 등장하게 된 배경과 사회법이 추구하는 목적을 서술하시오.",
+    keywords: ["자본주의","빈부 격차","국가","개입","약자","인간다운 생활"],
+    modelAnswer: "산업 혁명과 자본주의 발달 과정에서 국가 간섭을 최소화한 결과 빈부 격차와 노동 문제 등이 심화되자, 국가가 사법 영역(개인 간 생활 관계)에 개입하면서 사회법이 등장하였다. 사회법은 근로자·장애인·저소득층 등 사회적·경제적 약자를 보호하고 모든 국민의 인간다운 생활을 보장하는 것을 목적으로 한다.",
+    rubric: "① 자본주의 발달로 인한 빈부 격차·노동 문제 심화 및 국가의 사적 영역 개입(배경), ② 사회적 약자 보호 및 인간다운 생활 보장(목적)을 서술하면 정답입니다.",
+    explanation: "공법과 사법의 중간 영역으로서 복지 국가의 핵심 토대가 바로 사회법입니다." },
+  { id: 95, unit: 11, diff: 7, type: 'ESSAY', concept: '민사 재판과 형사 재판의 차이',
+    prompt: "[서술형 13] '민사 재판'과 '형사 재판'의 목적(다루는 대상)을 비교하여 서술하시오.",
+    keywords: ["개인","분쟁","범죄","유무죄","형벌"],
+    modelAnswer: "민사 재판은 개인과 개인 사이에서 발생한 재산이나 신분 등의 분쟁을 해결하기 위한 재판이고, 형사 재판은 범죄 행위의 유무죄를 판단하고 형벌의 종류와 형량을 결정하기 위한 재판이다.",
+    rubric: "민사 재판(개인 간 사적 분쟁 해결)과 형사 재판(범죄 유무죄 판단 및 형벌 결정)의 목적을 바르게 비교하면 정답입니다.",
+    explanation: "민사 재판은 권리·의무 다툼의 해결, 형사 재판은 국가 형벌권의 실현을 다룹니다." },
+  { id: 96, unit: 11, diff: 8, type: 'ESSAY', concept: '사법권의 독립 보장 방법',
+    prompt: "[서술형 14] 공정한 재판을 위해 우리 헌법이 '사법권의 독립'을 보장하는 구체적인 방법을 두 가지 이상 서술하시오.",
+    keywords: ["법원","독립","법관","양심","신분"],
+    modelAnswer: "첫째, 법원을 국회나 정부 등 다른 국가기관으로부터 독립하여 운영한다. 둘째, 법관이 외부의 간섭 없이 헌법과 법률에 의하여 그 양심에 따라 심판하도록 규정하고, 법관의 신분을 헌법으로 엄격히 보장한다.",
+    rubric: "① 법원의 조직적 독립, ② 법관의 직무상 독립(헌법·법률·양심에 따른 심판), ③ 법관의 신분 보장 중 두 가지 이상을 서술하면 정답입니다.",
+    explanation: "외부 권력의 압력으로부터 재판의 공정성을 지키기 위한 헌법적 장치입니다." },
+  { id: 97, unit: 11, diff: 7, type: 'ESSAY', concept: '심급 제도의 의미와 항소·상고',
+    prompt: "[서술형 15] '심급 제도'의 의미와 목적을 쓰고, 1심 판결 불복 절차와 2심 판결 불복 절차를 각각 무엇이라 부르는지 서술하시오.",
+    keywords: ["여러 번","오판","항소","상고"],
+    modelAnswer: "심급 제도는 급을 달리하는 법원에서 여러 번(원칙적으로 3심까지) 재판을 받을 수 있게 하여 법관의 오판 가능성을 줄이고 국민의 기본권을 보장하는 제도이다. 1심 판결에 불복해 2심 재판을 청구하는 것을 항소, 2심 판결에 불복해 대법원에 재판을 청구하는 것을 상고라고 한다.",
+    rubric: "심급 제도의 의미·목적(여러 번 재판, 오판 방지)과 '항소(1심→2심)', '상고(2심→3심)' 용어를 모두 정확히 쓰면 정답입니다.",
+    explanation: "항소와 상고의 순서를 헷갈리지 않도록 '항-상' 순서로 기억하세요." },
+  { id: 98, unit: 11, diff: 8, type: 'MC', concept: '9·10·11단원 통합 사고력 1',
+    prompt: "다음 9·10·11단원 개념을 연결한 내용 중 옳은 것은?",
+    options: ["권력 분립의 원리(9단원)는 지방 자치(10단원) 및 사법권의 독립(11단원)과 공통적으로 권력 집중과 남용을 방지한다.","고대 아테네의 직접 민주주의(9단원)는 현대의 보통 선거(10단원) 및 사회법(11단원)을 완성하였다.","이익 집단(10단원)은 입헌주의 원리(9단원)에 따라 형사 재판(11단원)을 직접 주관하는 국가기관이다.","도덕(11단원)은 좁은 의미의 정치(9단원) 수단으로서 주민 소환 투표(10단원)를 강제 집행한다."],
+    answer: 0, explanation: "권력 분립(입법·행정·사법 분리), 지방 자치(중앙과 지방의 수직적 권력 분산), 사법권 독립 모두 권력 독점을 막아 국민의 기본권을 지키는 원리입니다." },
+  { id: 99, unit: 11, diff: 8, type: 'MC', concept: '9·10·11단원 통합 사고력 2',
+    prompt: "다음 사례를 9·10·11단원 개념으로 분석한 내용으로 옳지 않은 것은?",
+    passage: "장애인 단체와 시민단체가 공청회와 공론장에서 이동권 보장을 요구하였고, 정당이 이를 공약으로 채택한 뒤 국회가 「교통약자 이동편의 증진법」을 개정하였다.",
+    options: ["9단원: 선천적·후천적 차이를 배려하는 '실질적 평등'의 실현 과정이다.","10단원: 시민의 요구가 정당을 거쳐 국회 입법으로 이어진 '정치과정'의 사례이다.","11단원: 사회적 약자를 보호하기 위해 국가가 개입하는 '사회법'적 성격이 드러난다.","11단원: 개인 간 금전 계약을 규율하는 순수 '사법(민법)'의 대표 사례이다."],
+    answer: 3, explanation: "교통약자 이동권 보장은 사회적 약자 보호와 인간다운 생활 보장을 위한 사회법적 성격이 강하며, 개인 간 사적 거래만을 다루는 순수 사법이 아닙니다." },
+  { id: 100, unit: 11, diff: 8, type: 'MC', concept: '9·10·11단원 통합 마무리',
+    prompt: "민주시민의 권리와 책임에 대한 종합적인 이해로 가장 적절하지 않은 것은?",
+    options: ["주권자인 시민은 선거 참여뿐만 아니라 공론장·주민 참여 예산제·청원 등 다양한 방법으로 정치과정에 참여할 수 있다.","법은 정의를 실현하고 개인의 권리를 보호하는 수단이므로, 권리가 침해되었을 때 공정한 재판을 통해 구제받을 수 있다.","대의제에서는 한 번 대표자를 선출하면 다음 선거 때까지 시민이 정치에 무관심해도 민주주의가 저절로 발전한다.","다수결로 의사를 결정할 때에도 관용과 대화·타협을 바탕으로 소수 의견을 존중해야 한다."],
+    answer: 2, explanation: "대표자를 선출한 이후에도 시민이 주인의식을 갖고 감시·비판·참여해야 대의제의 한계를 극복하고 민주주의가 발전합니다." }
 ];
 
-const STORAGE_KEY = "social_9_10_11_quiz_v1";
+// ===== STATE =====
+const STORAGE_KEY = 'social_9_11_master_v1';
 let state = {
-  answers: {}, // id -> { selected, correct, text }
-  unit: "ALL",
-  diff: "ALL",
-  mockIds: null,
-  idx: 0
+  solvedMap: {},
+  wrongNotes: [],
+  currentQueue: [],
+  currentIndex: 0,
+  sessionCorrect: 0,
+  sessionTotal: 0,
+  filterUnit: 'ALL',
+  filterType: 'ALL',
+  streak: 0,
+  isAnswered: false,
+  sessionTitle: ''
 };
 
-try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if (saved && saved.answers) state.answers = saved.answers;
-} catch (e) {}
-
 function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    solvedMap: state.solvedMap, wrongNotes: state.wrongNotes, streak: state.streak
+  })); } catch (e) {}
+}
+function loadState() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers: state.answers }));
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const s = JSON.parse(raw);
+    state.solvedMap = s.solvedMap || {};
+    state.wrongNotes = s.wrongNotes || [];
+    state.streak = s.streak || 0;
   } catch (e) {}
 }
 
-function getFilteredList() {
-  if (state.mockIds) {
-    return state.mockIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
-  }
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.add('hidden'), 1800);
+}
+
+function updateHomeStats() {
+  const solved = Object.keys(state.solvedMap).length;
+  document.getElementById('totalSolvedPercent').textContent = Math.round(solved) + '%';
+  document.getElementById('totalSolvedText').textContent = solved + ' / 100 완료';
+  document.getElementById('totalProgressBar').style.width = solved + '%';
+  ['9','10','11'].forEach(u => {
+    const list = QUESTIONS.filter(q => q.unit === parseInt(u));
+    const done = list.filter(q => state.solvedMap[q.id]).length;
+    const el = document.getElementById('u' + u + 'Stat');
+    if (el) el.textContent = done + ' / ' + list.length;
+  });
+  document.getElementById('wrongBadgeCount').textContent = state.wrongNotes.length;
+  document.getElementById('streakCount').textContent = state.streak;
+  const badge = document.getElementById('streakBadge');
+  if (state.streak > 0) { badge.classList.remove('hidden'); badge.classList.add('flex'); }
+  else { badge.classList.add('hidden'); badge.classList.remove('flex'); }
+}
+
+function filterQuestions(unit, type) {
   return QUESTIONS.filter(q => {
-    if (state.unit === "WRONG") {
-      const a = state.answers[q.id];
-      if (!a || a.correct) return false;
-    } else if (state.unit !== "ALL") {
-      if (q.unit !== state.unit) return false;
-    }
-    if (state.diff === "ESSAY") {
-      if (q.type !== "ESSAY") return false;
-    } else if (state.diff !== "ALL") {
-      if (String(q.diff) !== state.diff) return false;
-    }
-    return true;
+    if (unit !== 'ALL' && q.unit !== parseInt(unit)) return false;
+    if (type === 'ALL') return true;
+    if (type === 'ESSAY') return q.type === 'ESSAY';
+    if (type === 'OX') return q.type === 'OX';
+    return q.diff === parseInt(type);
   });
 }
 
-function updateStats() {
-  const totalSolved = Object.keys(state.answers).length;
-  const totalCorrect = Object.values(state.answers).filter(a => a.correct).length;
-  document.getElementById("scorePill").textContent = `풀이 ${totalSolved}/100 · 정답 ${totalCorrect}`;
+function updateFilterPreview() {
+  const f = filterQuestions(state.filterUnit, state.filterType);
+  document.getElementById('filteredCountPreview').textContent = f.length + '문제 선택됨';
 }
 
-function render() {
-  updateStats();
-  const list = getFilteredList();
-  const area = document.getElementById("quizArea");
-
-  if (list.length === 0) {
-    document.getElementById("progressFill").style.width = "0%";
-    document.getElementById("progressText").textContent = "0 / 0";
-    area.innerHTML = `<div class="card empty-state">해당 조건의 문제가 없습니다.<br/>상단 필터를 변경하거나 문제를 먼저 풀어 보세요!</div>`;
-    return;
-  }
-
-  if (state.idx >= list.length) state.idx = 0;
-  if (state.idx < 0) state.idx = 0;
-
-  const q = list[state.idx];
-  const saved = state.answers[q.id];
-  const pct = Math.round(((state.idx + 1) / list.length) * 100);
-  document.getElementById("progressFill").style.width = pct + "%";
-  document.getElementById("progressText").textContent = `${state.idx + 1} / ${list.length}`;
-
-  const typeLabel = q.type === "MC" ? "객관식" : q.type === "OX" ? "O/X" : "서술형";
-  const unitLabel = `${q.unit}단원`;
-
-  let bodyHtml = "";
-  if (q.type === "MC") {
-    bodyHtml = `<div class="options">` + q.opts.map((opt, i) => {
-      let cls = "opt-btn";
-      if (saved) {
-        if (i === q.ans) cls += " correct";
-        else if (i === saved.selected) cls += " wrong";
-      }
-      return `<button class="${cls}" onclick="answerMC(${q.id}, ${i})">
-        <span class="opt-num">${i + 1}</span>
-        <span>${opt}</span>
-      </button>`;
-    }).join("") + `</div>`;
-  } else if (q.type === "OX") {
-    const labels = ["O", "X"];
-    bodyHtml = `<div class="ox-grid">` + labels.map((lbl, i) => {
-      let cls = "ox-btn";
-      if (saved) {
-        if (i === q.ans) cls += " correct";
-        else if (i === saved.selected) cls += " wrong";
-      }
-      return `<button class="${cls}" onclick="answerMC(${q.id}, ${i})">${lbl}</button>`;
-    }).join("") + `</div>`;
-  } else {
-    const val = saved ? (saved.text || "") : "";
-    bodyHtml = `<div class="essay-box">
-      <textarea id="essayInput" placeholder="핵심 용어를 포함해 서술형 답안을 작성해 보세요...">${val}</textarea>
-      <button class="submit-essay" onclick="answerEssay(${q.id})">채점 및 모범 답안 확인</button>
-    </div>`;
-  }
-
-  let fbHtml = "";
-  if (saved) {
-    if (q.type === "ESSAY") {
-      const hits = saved.hits || [];
-      const kwHtml = q.keywords.map(k => `<span class="kw-tag ${hits.includes(k) ? 'hit' : ''}">${k}</span>`).join("");
-      fbHtml = `<div class="feedback show ${saved.correct ? 'ok' : 'info'}">
-        <div class="fb-title">핵심 키워드 포함: ${hits.length} / ${q.keywords.length}개 (${saved.correct ? '통과!' : '보완 권장'})</div>
-        <div class="kw-list">${kwHtml}</div>
-        <div style="margin-top:8px;"><strong>[모범 답안]</strong> ${q.model}</div>
-        <div style="margin-top:4px; font-size:13px;">${q.exp}</div>
-      </div>`;
-    } else {
-      fbHtml = `<div class="feedback show ${saved.correct ? 'ok' : 'no'}">
-        <div class="fb-title">${saved.correct ? '정답입니다!' : '오답입니다!'}</div>
-        <div>${q.exp}</div>
-      </div>`;
-    }
-  }
-
-  area.innerHTML = `
-    <div class="card">
-      <div class="meta">
-        <span class="q-num">#${q.id}</span>
-        <span class="badge b-unit">${unitLabel}</span>
-        <span class="badge b-diff">난이도 ${q.diff}</span>
-        <span class="badge b-type">${typeLabel}</span>
-      </div>
-      <div class="q-text">${q.q.replace(/\n/g, "<br/>")}</div>
-      ${bodyHtml}
-      ${fbHtml}
-      <div class="nav-btns">
-        <button class="nav-btn" onclick="move(-1)" ${state.idx === 0 ? "disabled" : ""}>← 이전 문제</button>
-        <button class="nav-btn primary" onclick="move(1)" ${state.idx === list.length - 1 ? "disabled" : ""}>다음 문제 →</button>
-      </div>
-    </div>
-  `;
+function showView(id) {
+  ['homeView','quizView','resultView'].forEach(v =>
+    document.getElementById(v).classList.toggle('hidden', v !== id));
+  document.getElementById('homeBtn').classList.toggle('hidden', id === 'homeView');
 }
 
-window.answerMC = function(id, choice) {
-  const q = QUESTIONS.find(item => item.id === id);
-  state.answers[id] = {
-    selected: choice,
-    correct: choice === q.ans
-  };
-  saveState();
-  render();
-};
+function goHome() {
+  showView('homeView');
+  updateHomeStats();
+  updateFilterPreview();
+}
 
-window.answerEssay = function(id) {
-  const q = QUESTIONS.find(item => item.id === id);
-  const text = (document.getElementById("essayInput").value || "").trim();
-  const normalized = text.replace(/\s+/g, "");
-  const hits = q.keywords.filter(k => normalized.includes(k.replace(/\s+/g, "")));
-  const passCount = Math.max(2, Math.ceil(q.keywords.length * 0.5));
-  state.answers[id] = {
-    text,
-    hits,
-    correct: hits.length >= passCount
-  };
-  saveState();
-  render();
-};
+function selectFilter(type, val) {
+  if (type === 'unit') state.filterUnit = val; else state.filterType = val;
+  document.querySelectorAll('.filter-unit-btn').forEach(b => {
+    const on = b.dataset.val === state.filterUnit;
+    b.className = 'filter-unit-btn py-2.5 rounded-xl text-xs font-bold ' +
+      (on ? 'bg-indigo-600 text-white' : 'bg-white text-slate-700 border border-slate-200');
+  });
+  document.querySelectorAll('.filter-type-btn').forEach(b => {
+    const on = b.dataset.val === state.filterType;
+    b.className = 'filter-type-btn py-2.5 rounded-xl text-xs font-bold ' +
+      (on ? 'bg-indigo-600 text-white' : 'bg-white text-slate-700 border border-slate-200');
+  });
+  updateFilterPreview();
+}
 
-window.move = function(delta) {
-  state.idx += delta;
-  render();
-};
+function startCustomFilteredQuiz() {
+  const list = filterQuestions(state.filterUnit, state.filterType);
+  if (!list.length) return showToast('조건에 맞는 문제가 없습니다.');
+  const u = state.filterUnit === 'ALL' ? '전체' : state.filterUnit + '단원';
+  const t = state.filterType === 'ALL' ? '전체 유형' :
+            state.filterType === 'ESSAY' ? '서술형' :
+            state.filterType === 'OX' ? 'O/X' : '난이도 ' + state.filterType;
+  startQuiz({ ids: list.map(q => q.id), title: u + ' · ' + t });
+}
 
-document.getElementById("unitFilters").addEventListener("click", e => {
-  const btn = e.target.closest(".chip");
-  if (!btn) return;
-  state.mockIds = null;
-  state.unit = btn.dataset.unit;
-  state.idx = 0;
-  document.querySelectorAll("#unitFilters .chip").forEach(c => c.classList.remove("active"));
-  btn.classList.add("active");
-  render();
-});
-
-document.getElementById("diffFilters").addEventListener("click", e => {
-  const btn = e.target.closest(".chip");
-  if (!btn) return;
-  state.mockIds = null;
-  state.diff = btn.dataset.diff;
-  state.idx = 0;
-  document.querySelectorAll("#diffFilters .chip").forEach(c => c.classList.remove("active"));
-  btn.classList.add("active");
-  render();
-});
-
-document.getElementById("mockBtn").addEventListener("click", () => {
-  const pool = [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 20);
-  state.mockIds = pool.map(q => q.id);
-  state.idx = 0;
-  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-  render();
-});
-
-document.getElementById("resetBtn").addEventListener("click", () => {
-  if (!confirm("지금까지 푼 모든 정답 및 오답 기록을 초기화할까요?")) return;
-  state.answers = {};
-  state.idx = 0;
-  saveState();
-  render();
-});
-
-render();
-</script>
-</body>
-</html>
-```[cite: 3]
+function startQuiz(opts) {
+  let ids = opts.ids;
+  if (!
